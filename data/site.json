@@ -1,0 +1,38 @@
+{
+ "SITE_URL": "https://iasamobilier.cm",
+ "SITE_LIVE": false,
+ "nom": "IASA Mobilier",
+ "raison_sociale": "IASA Cameroun SA",
+ "statut": "Distributeur officiel ACTIU au Cameroun",
+ "positionnement": "Aménagement, design et équipement des espaces professionnels",
+ "adresse": "273 rue Prince de Galles, Akwa, BP 682 Douala",
+ "telephone": "+237 699 946 913",
+ "whatsapp": "237699946913",
+ "email": "contact@iasa.cm",
+ "_a_valider": [
+  "email",
+  "whatsapp",
+  "offre_entree",
+  "budgets"
+ ],
+ "offre_entree": null,
+ "budgets": [
+  "Moins de 10 M FCFA",
+  "10 à 50 M FCFA",
+  "50 à 150 M FCFA",
+  "Plus de 150 M FCFA",
+  "Je ne sais pas encore"
+ ],
+ "villes": [
+  "Douala",
+  "Yaoundé",
+  "Garoua",
+  "Bafoussam",
+  "Kribi",
+  "Limbé",
+  "Autre ville",
+  "Hors Cameroun"
+ ],
+ "mention_actiu": "ACTIU® est une marque d'ACTIU Berbegal y Formas, S.A. Photos produits : catalogue ACTIU Workplace 2024.",
+ "form_endpoint": "/api/demande"
+}

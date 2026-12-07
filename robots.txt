@@ -1,0 +1,3 @@
+# Site en démonstration : indexation bloquée (SITE_LIVE=false dans data/site.json)
+User-agent: *
+Disallow: /

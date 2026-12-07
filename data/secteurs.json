@@ -1,0 +1,186 @@
+[
+ {
+  "cle": "admin",
+  "nom": "Ministères et administrations",
+  "titre": "Mobilier pour les ministères et les administrations au Cameroun",
+  "court": "Administrations",
+  "accroche": "Un bureau de ministre, une salle du conseil, un hall d'accueil du public : chaque espace dit quelque chose de l'institution. Nous les dessinons et les équipons, et nous répondons à vos appels d'offres.",
+  "espaces": [
+   "Bureaux de ministre et de direction",
+   "Salles du conseil",
+   "Auditoriums",
+   "Accueil du public"
+  ],
+  "collections": [
+   "arkitek",
+   "tnk-500",
+   "karbon",
+   "noom-60",
+   "trama",
+   "spacio",
+   "passport",
+   "armarios"
+  ]
+ },
+ {
+  "cle": "hotel",
+  "nom": "Hôtels",
+  "titre": "Mobilier pour les hôtels au Cameroun",
+  "court": "Hôtels",
+  "accroche": "Le hall est la première chose que voit votre client. Nous équipons la réception, le lobby, les salles de séminaire et les bureaux, avec des assises faites pour durer.",
+  "espaces": [
+   "Hall et réception",
+   "Lobby lounge",
+   "Salles de séminaire",
+   "Bureaux administratifs"
+  ],
+  "collections": [
+   "meetia",
+   "bend",
+   "globb",
+   "noom-10-20",
+   "dorik",
+   "whass",
+   "talent",
+   "qyos"
+  ]
+ },
+ {
+  "cle": "sante",
+  "nom": "Hôpitaux et cliniques",
+  "titre": "Mobilier pour les hôpitaux et les cliniques au Cameroun",
+  "court": "Santé",
+  "accroche": "Des salles d'attente qui accueillent bien et se nettoient vite, des bureaux médicaux calmes, des casiers pour les équipes.",
+  "espaces": [
+   "Salles d'attente",
+   "Accueil des patients",
+   "Bureaux médicaux et administratifs",
+   "Salles de staff"
+  ],
+  "collections": [
+   "transit",
+   "passport",
+   "avant",
+   "spacio",
+   "stay",
+   "vital-pro",
+   "armarios",
+   "taquillas"
+  ]
+ },
+ {
+  "cle": "telecom",
+  "nom": "Télécoms et technologies",
+  "titre": "Mobilier pour les télécoms et les entreprises tech au Cameroun",
+  "court": "Télécoms",
+  "accroche": "Des open spaces denses, des centres d'appels, des cabines pour téléphoner au calme. Nous dessinons des plateaux où l'on travaille bien à cent.",
+  "espaces": [
+   "Open spaces",
+   "Centres d'appels",
+   "Cabines d'appel et de visio",
+   "Salles agiles"
+  ],
+  "collections": [
+   "vital-pro",
+   "mobility",
+   "trim",
+   "efit",
+   "qyos",
+   "link",
+   "caddy",
+   "grada"
+  ]
+ },
+ {
+  "cle": "auto",
+  "nom": "Concessionnaires automobiles",
+  "titre": "Mobilier pour les concessions automobiles au Cameroun",
+  "court": "Automobile",
+  "accroche": "Un showroom où l'on s'assoit volontiers pour signer, des bureaux de vente nets, une attente atelier confortable.",
+  "espaces": [
+   "Showroom et espace client",
+   "Bureaux de vente",
+   "Attente atelier",
+   "Direction"
+  ],
+  "collections": [
+   "longo-lounge",
+   "smara",
+   "eidos",
+   "tabula",
+   "urban",
+   "prisma",
+   "cron",
+   "passport"
+  ]
+ },
+ {
+  "cle": "industrie",
+  "nom": "Industries",
+  "titre": "Mobilier pour les industries au Cameroun",
+  "court": "Industrie",
+  "accroche": "Un bureau calme au milieu de l'atelier, une salle de contrôle, des vestiaires qui ferment à clé. Nous équipons les sites industriels.",
+  "espaces": [
+   "Bureaux d'atelier insonorisés",
+   "Salles de contrôle",
+   "Vestiaires et casiers",
+   "Salles de formation"
+  ],
+  "collections": [
+   "qyos",
+   "folia",
+   "360",
+   "taquillas",
+   "armarios",
+   "talent",
+   "trim",
+   "spacio"
+  ]
+ },
+ {
+  "cle": "banque",
+  "nom": "Banques et assurances",
+  "titre": "Mobilier pour les banques et les assurances au Cameroun",
+  "court": "Banques",
+  "accroche": "Un siège qui inspire confiance, des agences où l'on attend bien, des salles du conseil à la hauteur.",
+  "espaces": [
+   "Sièges sociaux",
+   "Agences et guichets",
+   "Salles du conseil",
+   "Espaces d'attente"
+  ],
+  "collections": [
+   "vital-pro",
+   "ofimat-plus",
+   "stay",
+   "uma",
+   "noom-30",
+   "avant",
+   "credenza",
+   "bucks"
+  ]
+ },
+ {
+  "cle": "edu",
+  "nom": "Écoles et universités",
+  "titre": "Mobilier pour les écoles et les universités au Cameroun",
+  "court": "Éducation",
+  "accroche": "Des salles de cours qui se réorganisent, des amphithéâtres, des bibliothèques et des cafétérias qui résistent aux années.",
+  "espaces": [
+   "Salles de cours",
+   "Amphithéâtres",
+   "Bibliothèques",
+   "Cafétérias"
+  ],
+  "collections": [
+   "talent",
+   "trama",
+   "colectiva",
+   "fluit",
+   "whass",
+   "tubbe",
+   "tabula",
+   "grada"
+  ]
+ }
+]

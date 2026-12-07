@@ -1,0 +1,56 @@
+[
+ {
+  "cle": "desks",
+  "nom": "Bureaux et tables",
+  "court": "Bureaux",
+  "texte": "Postes de travail, bureaux de direction, tables de réunion et de formation. Le plateau et le piètement font la durée de vie d'un bureau."
+ },
+ {
+  "cle": "task",
+  "nom": "Sièges de travail",
+  "court": "Sièges",
+  "texte": "Des sièges réglables pour les longues journées : opératifs, ergonomiques, de direction."
+ },
+ {
+  "cle": "multi",
+  "nom": "Chaises polyvalentes",
+  "court": "Chaises",
+  "texte": "Des chaises pour la réunion, la formation, la cafétéria et l'attente. Certaines s'empilent, d'autres se lient en poutre."
+ },
+ {
+  "cle": "conf",
+  "nom": "Visiteurs et réunion",
+  "court": "Réunion",
+  "texte": "Fauteuils visiteurs et sièges de salle de conseil, pour recevoir dans de bonnes conditions."
+ },
+ {
+  "cle": "lounge",
+  "nom": "Accueil et lounge",
+  "court": "Lounge",
+  "texte": "Fauteuils, canapés et tables basses pour les halls, les lobbys et les espaces d'attente."
+ },
+ {
+  "cle": "acoustic",
+  "nom": "Acoustique et cloisons",
+  "court": "Acoustique",
+  "texte": "Cabines insonorisées, panneaux et cloisons pour trouver le calme au milieu du bruit."
+ },
+ {
+  "cle": "agile",
+  "nom": "Collection Agile",
+  "court": "Agile",
+  "texte": "Supports d'écran mobiles et gradins pour les ateliers et les salles de projet."
+ },
+ {
+  "cle": "storage",
+  "nom": "Rangement",
+  "court": "Rangement",
+  "texte": "Armoires, caissons, casiers et étagères, assortis aux gammes de bureaux."
+ },
+ {
+  "cle": "bench",
+  "nom": "Bancs d'attente",
+  "court": "Attente",
+  "texte": "Poutres d'attente robustes pour les halls, les hôpitaux et les guichets."
+ }
+]

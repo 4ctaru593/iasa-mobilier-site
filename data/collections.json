@@ -1,0 +1,741 @@
+[
+ {
+  "slug": "vital-plus",
+  "nom": "Vital Plus",
+  "univers": "desks",
+  "design": "Actiu Team",
+  "pages": [
+   15,
+   20
+  ],
+  "description": "Bureaux aux lignes droites, montage simple, du poste individuel à la table de conférence.",
+  "points": []
+ },
+ {
+  "slug": "vital-pro",
+  "nom": "Vital Pro",
+  "univers": "desks",
+  "design": "Actiu Team",
+  "pages": [
+   21,
+   23
+  ],
+  "description": "La gamme qui couvre tout : postes opératifs, bureaux de direction, bench partagés, tables de réunion.",
+  "points": []
+ },
+ {
+  "slug": "prisma",
+  "nom": "Prisma",
+  "univers": "desks",
+  "design": "Sylvain Carlet & Isern Serra",
+  "pages": [
+   24,
+   26
+  ],
+  "description": "Postes de travail d'inspiration nordique, piètement à assemblage apparent, rangements assortis.",
+  "points": []
+ },
+ {
+  "slug": "twist",
+  "nom": "Twist",
+  "univers": "desks",
+  "design": "Enrico Frigerio",
+  "pages": [
+   27,
+   30
+  ],
+  "description": "Structure légère à l'œil, très robuste, système d'assemblage pensé pour les grands chantiers.",
+  "points": []
+ },
+ {
+  "slug": "arkitek",
+  "nom": "Arkitek",
+  "univers": "desks",
+  "design": "Alegre Studio",
+  "pages": [
+   31,
+   33
+  ],
+  "description": "Piètement en aluminium aux formes architecturales : bureaux de direction et salles de conseil.",
+  "points": [
+   "piètement aluminium"
+  ]
+ },
+ {
+  "slug": "longo",
+  "nom": "Longo",
+  "univers": "desks",
+  "design": "Ramos & Bassols",
+  "pages": [
+   34,
+   36
+  ],
+  "description": "Plateforme qui relie postes de travail et assises lounge sur une même structure.",
+  "points": []
+ },
+ {
+  "slug": "mobility",
+  "nom": "Mobility",
+  "univers": "desks",
+  "design": "Actiu Team",
+  "pages": [
+   37,
+   41
+  ],
+  "description": "Bureaux réglables en hauteur, à vérin gaz ou électriques, pour alterner assis et debout.",
+  "points": [
+   "vérin gaz ou moteur électrique"
+  ]
+ },
+ {
+  "slug": "talent",
+  "nom": "Talent",
+  "univers": "desks",
+  "design": "Alegre Studio",
+  "pages": [
+   42,
+   46
+  ],
+  "description": "Tables de formation fixes, rabattables ou mobiles, pour salles de cours et ateliers.",
+  "points": [
+   "plateaux fixes",
+   "rabattables ou mobiles"
+  ]
+ },
+ {
+  "slug": "trama",
+  "nom": "Trama",
+  "univers": "desks",
+  "design": "Alegre Studio",
+  "pages": [
+   47,
+   49
+  ],
+  "description": "Tables fixes, rabattables ou sur roulettes, pour la formation comme pour la direction.",
+  "points": [
+   "plateaux fixes",
+   "rabattables ou mobiles"
+  ]
+ },
+ {
+  "slug": "ofimat-plus",
+  "nom": "Ofimat Plus",
+  "univers": "desks",
+  "design": "Actiu Team",
+  "pages": [
+   50,
+   53
+  ],
+  "description": "Programme complet et robuste, de l'open space à l'accueil, avec comptoirs assortis.",
+  "points": []
+ },
+ {
+  "slug": "colectiva",
+  "nom": "Colectiva, Dynamic, Cool",
+  "univers": "desks",
+  "design": "Actiu Team",
+  "pages": [
+   54,
+   57
+  ],
+  "description": "Tables de collectivité reconfigurables en quelques minutes : salles polyvalentes, formation.",
+  "points": []
+ },
+ {
+  "slug": "tabula",
+  "nom": "Tabula",
+  "univers": "desks",
+  "design": "Actiu Team",
+  "pages": [
+   58,
+   60
+  ],
+  "description": "Tables polyvalentes pour cafétérias, espaces de pause et petites réunions.",
+  "points": []
+ },
+ {
+  "slug": "as-work",
+  "nom": "A+S Work",
+  "univers": "task",
+  "design": "Alegre Studio",
+  "pages": [
+   62,
+   65
+  ],
+  "description": "Siège de travail haut de gamme qui combine deux mécanismes de basculement.",
+  "points": []
+ },
+ {
+  "slug": "trim",
+  "nom": "Trim",
+  "univers": "task",
+  "design": "Alegre Studio",
+  "pages": [
+   66,
+   68
+  ],
+  "description": "Siège de travail ergonomique et polyvalent, en trois modèles, pour équiper un plateau entier.",
+  "points": []
+ },
+ {
+  "slug": "tnk-flex",
+  "nom": "Tnk Flex",
+  "univers": "task",
+  "design": "Alegre Studio",
+  "pages": [
+   69,
+   71
+  ],
+  "description": "Assise qui suit les mouvements du corps pour réduire la fatigue sur de longues journées.",
+  "points": []
+ },
+ {
+  "slug": "efit",
+  "nom": "Efit",
+  "univers": "task",
+  "design": "Alegre Studio",
+  "pages": [
+   72,
+   75
+  ],
+  "description": "Dossier souple et respirant en polypropylène et fibre de verre, nombreuses personnalisations.",
+  "points": [
+   "dossier souple et respirant",
+   "coque polypropylène et fibre de verre"
+  ]
+ },
+ {
+  "slug": "stay",
+  "nom": "Stay",
+  "univers": "task",
+  "design": "Alegre Studio",
+  "pages": [
+   76,
+   78
+  ],
+  "description": "Le best-seller ACTIU : ergonomie complète et ligne soignée pour l'open space.",
+  "points": []
+ },
+ {
+  "slug": "cron",
+  "nom": "Cron",
+  "univers": "task",
+  "design": "Alegre Studio",
+  "pages": [
+   79,
+   81
+  ],
+  "description": "Fauteuil de direction élancé, avec chaises visiteurs assorties.",
+  "points": []
+ },
+ {
+  "slug": "tnk-500",
+  "nom": "Tnk 500",
+  "univers": "task",
+  "design": "Alegre Studio",
+  "pages": [
+   82,
+   84
+  ],
+  "description": "Siège de direction intemporel, matériaux durables à forte valeur ajoutée.",
+  "points": []
+ },
+ {
+  "slug": "fluit",
+  "nom": "Fluit",
+  "univers": "multi",
+  "design": "Archirivolto Design",
+  "pages": [
+   86,
+   89
+  ],
+  "description": "Chaise en fibre de verre et polypropylène 100 % recyclés, issus de cagettes agricoles.",
+  "points": [
+   "fibre de verre et polypropylène 100 % recyclés",
+   "issus de cagettes agricoles"
+  ]
+ },
+ {
+  "slug": "bee",
+  "nom": "Bee",
+  "univers": "multi",
+  "design": "Vicent Berbegal",
+  "pages": [
+   90,
+   92
+  ],
+  "description": "Chaise haut de gamme inspirée de la nature, pour salles de réunion et espaces d'accueil.",
+  "points": []
+ },
+ {
+  "slug": "wing",
+  "nom": "Wing",
+  "univers": "multi",
+  "design": "Ramos & Bassols",
+  "pages": [
+   93,
+   95
+  ],
+  "description": "Relecture technique de la chaise en bois, Red Dot et iF Design Award.",
+  "points": [
+   "structure bois"
+  ]
+ },
+ {
+  "slug": "urban",
+  "nom": "Urban",
+  "univers": "multi",
+  "design": "NACAR Design",
+  "pages": [
+   96,
+   98
+  ],
+  "description": "Chaise polyvalente qui accompagne la journée, de la réunion à la pause.",
+  "points": []
+ },
+ {
+  "slug": "whass",
+  "nom": "Whass",
+  "univers": "multi",
+  "design": "NACAR Design",
+  "pages": [
+   99,
+   101
+  ],
+  "description": "Chaise ultra-empilable pour optimiser les salles polyvalentes et cafétérias.",
+  "points": [
+   "ultra-empilable"
+  ]
+ },
+ {
+  "slug": "noom-50",
+  "nom": "Noom 50",
+  "univers": "multi",
+  "design": "Alegre Studio",
+  "pages": [
+   102,
+   104
+  ],
+  "description": "Chaise très personnalisable, pour halls, salles de réunion et hôtellerie.",
+  "points": []
+ },
+ {
+  "slug": "spacio",
+  "nom": "Spacio",
+  "univers": "multi",
+  "design": "Alegre Studio",
+  "pages": [
+   105,
+   107
+  ],
+  "description": "Simple et stable : réunion, formation, attente, avec version poutre de 2 à 4 places.",
+  "points": [
+   "poutre 2 à 4 places"
+  ]
+ },
+ {
+  "slug": "karbon",
+  "nom": "Karbon",
+  "univers": "conf",
+  "design": "NACAR Design",
+  "pages": [
+   109,
+   111
+  ],
+  "description": "Chaise de prestige, finitions artisanales : 45 jours de fabrication par pièce.",
+  "points": [
+   "finitions artisanales",
+   "45 jours de fabrication"
+  ]
+ },
+ {
+  "slug": "uma",
+  "nom": "Uma",
+  "univers": "conf",
+  "design": "Lledó & Campos",
+  "pages": [
+   112,
+   114
+  ],
+  "description": "Lignes organiques et mousse injectée : accueil, visiteurs, salles de conseil.",
+  "points": [
+   "mousse injectée"
+  ]
+ },
+ {
+  "slug": "noom-30",
+  "nom": "Noom 30",
+  "univers": "conf",
+  "design": "Alegre Studio",
+  "pages": [
+   115,
+   118
+  ],
+  "description": "Fauteuil visiteur enveloppant pour salles de réunion, halls et hôtels.",
+  "points": []
+ },
+ {
+  "slug": "urban-plus",
+  "nom": "Urban Plus",
+  "univers": "conf",
+  "design": "NACAR Design",
+  "pages": [
+   119,
+   122
+  ],
+  "description": "Chaise robuste aux lignes fluides pour réunions et sessions de travail.",
+  "points": []
+ },
+ {
+  "slug": "noom-60",
+  "nom": "Noom 60",
+  "univers": "conf",
+  "design": "Alegre Studio",
+  "pages": [
+   123,
+   125
+  ],
+  "description": "Siège de réunion de nouvelle génération, confort et ergonomie avancés.",
+  "points": []
+ },
+ {
+  "slug": "noom-10-20",
+  "nom": "Noom 10/20",
+  "univers": "lounge",
+  "design": "Alegre Studio",
+  "pages": [
+   127,
+   130
+  ],
+  "description": "Fauteuils et canapés chaleureux pour les espaces de rencontre.",
+  "points": []
+ },
+ {
+  "slug": "badminton",
+  "nom": "Badminton",
+  "univers": "lounge",
+  "design": "NACAR Design",
+  "pages": [
+   131,
+   133
+  ],
+  "description": "Fauteuil enveloppant à haut dossier, pièce signature d'un hall ou d'un salon.",
+  "points": []
+ },
+ {
+  "slug": "bend",
+  "nom": "Bend",
+  "univers": "lounge",
+  "design": "Stone Designs",
+  "pages": [
+   134,
+   136
+  ],
+  "description": "Soft seating modulaire aux formes organiques, configurable sans limite.",
+  "points": []
+ },
+ {
+  "slug": "longo-lounge",
+  "nom": "Longo lounge",
+  "univers": "lounge",
+  "design": "Ramos & Bassols",
+  "pages": [
+   137,
+   140
+  ],
+  "description": "Canapés et plateformes Longo, Best of NeoCon Gold Award.",
+  "points": []
+ },
+ {
+  "slug": "eidos",
+  "nom": "Eidos",
+  "univers": "lounge",
+  "design": "Actiu Team",
+  "pages": [
+   141,
+   143
+  ],
+  "description": "Tables d'appoint carrées, rectangulaires ou rondes pour halls et espaces d'attente.",
+  "points": []
+ },
+ {
+  "slug": "dorik",
+  "nom": "Dorik",
+  "univers": "lounge",
+  "design": "Odosdesign",
+  "pages": [
+   144,
+   146
+  ],
+  "description": "Tables inspirées des colonnes doriques, moulées d'une seule pièce.",
+  "points": [
+   "pied moulé d'une seule pièce"
+  ]
+ },
+ {
+  "slug": "whass-lounge",
+  "nom": "Whass lounge",
+  "univers": "lounge",
+  "design": "NACAR Design",
+  "pages": [
+   147,
+   149
+  ],
+  "description": "Fauteuil confortable au grand dossier enveloppant.",
+  "points": []
+ },
+ {
+  "slug": "globb",
+  "nom": "Globb",
+  "univers": "lounge",
+  "design": "Actiu Team",
+  "pages": [
+   150,
+   152
+  ],
+  "description": "Collection d'assises aux lignes sinueuses inspirées d'un globe étiré.",
+  "points": []
+ },
+ {
+  "slug": "smara",
+  "nom": "Smara",
+  "univers": "lounge",
+  "design": "Actiu Team",
+  "pages": [
+   153,
+   155
+  ],
+  "description": "Fauteuils dans la continuité de Longo, plus doux et plus enveloppants.",
+  "points": []
+ },
+ {
+  "slug": "meetia",
+  "nom": "Meetia",
+  "univers": "lounge",
+  "design": "Ramón Esteve Estudio",
+  "pages": [
+   156,
+   158
+  ],
+  "description": "Assises au travail de tapisserie précis, pour l'accueil comme la direction.",
+  "points": []
+ },
+ {
+  "slug": "cuic",
+  "nom": "Cuic",
+  "univers": "lounge",
+  "design": "Actiu Team",
+  "pages": [
+   159,
+   161
+  ],
+  "description": "Soft seating simple et fonctionnel, adaptable à toutes les pièces.",
+  "points": []
+ },
+ {
+  "slug": "ypse",
+  "nom": "Ypse",
+  "univers": "lounge",
+  "design": "Archirivolto",
+  "pages": [
+   162,
+   164
+  ],
+  "description": "Banc en forme de Y qui organise et divise l'espace.",
+  "points": []
+ },
+ {
+  "slug": "qyos",
+  "nom": "Qyos",
+  "univers": "acoustic",
+  "design": "Actiu Team",
+  "pages": [
+   166,
+   169
+  ],
+  "description": "Cabines insonorisées en plusieurs formats (Qyos 100 à 400), montage rapide par panneaux pré-assemblés.",
+  "points": [
+   "parois vitrées",
+   "ventilation",
+   "LED",
+   "connectivité",
+   "panneaux pré-assemblés",
+   "Qyos 100 levage et transport intégrés"
+  ]
+ },
+ {
+  "slug": "folia",
+  "nom": "Folia",
+  "univers": "acoustic",
+  "design": "estudi{H}ac",
+  "pages": [
+   170,
+   172
+  ],
+  "description": "Panneaux acoustiques coniques qui créent un espace isolé du bruit.",
+  "points": []
+ },
+ {
+  "slug": "link",
+  "nom": "Link",
+  "univers": "acoustic",
+  "design": "Actiu Team",
+  "pages": [
+   173,
+   176
+  ],
+  "description": "Système modulaire de cloisons de différentes hauteurs pour gagner en intimité.",
+  "points": []
+ },
+ {
+  "slug": "360",
+  "nom": "360º",
+  "univers": "acoustic",
+  "design": "Actiu Team",
+  "pages": [
+   177,
+   179
+  ],
+  "description": "Cloisons à panneaux pivotants, plus de 18 coloris, pour créer des espaces dans l'espace.",
+  "points": [
+   "panneaux pivotants",
+   "plus de 18 coloris"
+  ]
+ },
+ {
+  "slug": "caddy",
+  "nom": "Caddy 500 et Caddy VC",
+  "univers": "agile",
+  "design": "Actiu Team",
+  "pages": [
+   181,
+   181
+  ],
+  "description": "Supports mobiles pour tableaux blancs et écrans interactifs.",
+  "points": []
+ },
+ {
+  "slug": "grada",
+  "nom": "Grada et table auxiliaire",
+  "univers": "agile",
+  "design": "Actiu Team",
+  "pages": [
+   182,
+   183
+  ],
+  "description": "Gradins mobiles avec rangement intégré pour les ateliers collaboratifs.",
+  "points": []
+ },
+ {
+  "slug": "tubbe",
+  "nom": "Tubbe",
+  "univers": "storage",
+  "design": "Actiu Team",
+  "pages": [
+   185,
+   187
+  ],
+  "description": "Étagères tubulaires modulaires, configurations illimitées.",
+  "points": [
+   "structure tubulaire"
+  ]
+ },
+ {
+  "slug": "armarios",
+  "nom": "Armoires modulaires et métalliques",
+  "univers": "storage",
+  "design": "Actiu Team",
+  "pages": [
+   188,
+   191
+  ],
+  "description": "Armoires mélaminées ou métalliques, portes battantes ou coulissantes.",
+  "points": [
+   "mélaminé ou métal"
+  ]
+ },
+ {
+  "slug": "bucks",
+  "nom": "Caissons",
+  "univers": "storage",
+  "design": "Actiu Team",
+  "pages": [
+   192,
+   194
+  ],
+  "description": "Caissons mobiles en mélaminé ou en métal pour chaque poste.",
+  "points": [
+   "mélaminé ou métal"
+  ],
+  "cover": 3
+ },
+ {
+  "slug": "taquillas",
+  "nom": "Casiers",
+  "univers": "storage",
+  "design": "Actiu Team",
+  "pages": [
+   195,
+   197
+  ],
+  "description": "Casiers mélaminés pour usage intensif, indispensables en flex office.",
+  "points": [
+   "mélaminé",
+   "usage intensif"
+  ]
+ },
+ {
+  "slug": "credenza",
+  "nom": "Crédences Longo, Prisma, Arkitek",
+  "univers": "storage",
+  "design": "Actiu Team",
+  "pages": [
+   198,
+   201
+  ],
+  "description": "Crédences et meubles de classement assortis aux gammes de bureaux.",
+  "points": [],
+  "cover": 5
+ },
+ {
+  "slug": "passport",
+  "nom": "Passport",
+  "univers": "bench",
+  "design": "Actiu Team",
+  "pages": [
+   203,
+   203
+  ],
+  "description": "Poutre d'attente ergonomique, adaptable aux personnes à mobilité réduite.",
+  "points": [
+   "adaptable aux personnes à mobilité réduite"
+  ],
+  "cover": 3
+ },
+ {
+  "slug": "avant",
+  "nom": "Avant",
+  "univers": "bench",
+  "design": "Actiu Team",
+  "pages": [
+   204,
+   204
+  ],
+  "description": "Système modulaire de poutres d'attente aux lignes douces.",
+  "points": [],
+  "cover": 1
+ },
+ {
+  "slug": "transit",
+  "nom": "Transit",
+  "univers": "bench",
+  "design": "Actiu Team",
+  "pages": [
+   205,
+   205
+  ],
+  "description": "Poutre d'attente inspirée de l'architecture, robuste et ergonomique.",
+  "points": [],
+  "cover": 2
+ }
+]

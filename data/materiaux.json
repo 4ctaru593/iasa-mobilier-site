@@ -1,0 +1,184 @@
+[
+ {
+  "cle": "tables",
+  "nom": "Tables et bureaux",
+  "intro": "Le plateau et le piètement font la durée de vie d'un bureau.",
+  "image": "vital-pro-1",
+  "items": [
+   [
+    "Mélaminé",
+    "Le standard des postes de travail : résiste aux rayures, se nettoie facilement, large choix de coloris."
+   ],
+   [
+    "Stratifié haute pression",
+    "Plus dur que le mélaminé, pour les tables de réunion et les postes très sollicités."
+   ],
+   [
+    "Placage bois",
+    "Du bois naturel pour les bureaux de direction et les salles du conseil."
+   ],
+   [
+    "Compact",
+    "Panneau massif très résistant à l'humidité et aux chocs, pour la formation et les cafétérias."
+   ],
+   [
+    "Acier peint",
+    "Piètements des postes opératifs, robustes et recyclables."
+   ],
+   [
+    "Aluminium",
+    "Piètements architecturaux (Arkitek, Longo, Trama)."
+   ]
+  ],
+  "collections": [
+   "vital-pro",
+   "arkitek",
+   "mobility",
+   "talent",
+   "longo"
+  ]
+ },
+ {
+  "cle": "assises",
+  "nom": "Chaises et fauteuils",
+  "intro": "Pour une chaise, le dossier compte autant que l'assise.",
+  "image": "efit-1",
+  "items": [
+   [
+    "Maille respirante",
+    "Reste fraîche sous le climat de Douala."
+   ],
+   [
+    "Tissu",
+    "Chaleureux, large choix de coloris."
+   ],
+   [
+    "Cuir et simili-cuir",
+    "Pour la direction et les salles du conseil ; le simili se nettoie d'un coup d'éponge."
+   ],
+   [
+    "Polypropylène et fibre de verre",
+    "Coques résistantes (Efit) ; jusqu'à 100 % recyclées pour Fluit."
+   ],
+   [
+    "Mousse injectée",
+    "Formes enveloppantes qui gardent leur tenue (Uma)."
+   ],
+   [
+    "Aluminium poli et chrome",
+    "Bases et accoudoirs des sièges de direction."
+   ]
+  ],
+  "collections": [
+   "efit",
+   "trim",
+   "tnk-500",
+   "fluit",
+   "noom-30",
+   "uma"
+  ]
+ },
+ {
+  "cle": "rangement",
+  "nom": "Meubles de rangement",
+  "intro": "Un bon rangement libère le bureau et protège les dossiers.",
+  "image": "armarios-1",
+  "items": [
+   [
+    "Mélaminé",
+    "Armoires et caissons du quotidien, assortis aux bureaux."
+   ],
+   [
+    "Métal",
+    "Armoires et caissons robustes pour les archives."
+   ],
+   [
+    "Casiers à serrure",
+    "Pour le flex office et les vestiaires industriels."
+   ],
+   [
+    "Étagères tubulaires Tubbe",
+    "Structures modulaires, configurations illimitées."
+   ],
+   [
+    "Crédences assorties",
+    "Aux gammes Longo, Prisma et Arkitek."
+   ]
+  ],
+  "collections": [
+   "armarios",
+   "bucks",
+   "taquillas",
+   "tubbe",
+   "credenza"
+  ]
+ },
+ {
+  "cle": "auditorium",
+  "nom": "Auditoriums et salles de conférence",
+  "intro": "Des places en nombre, qui restent confortables jusqu'à la fin de la séance.",
+  "image": "spacio-1",
+  "items": [
+   [
+    "Poutres d'assises",
+    "Spacio, Passport, Transit : plusieurs places sur une même structure."
+   ],
+   [
+    "Tables de formation rabattables",
+    "Talent et Trama se plient et se rangent en quelques secondes."
+   ],
+   [
+    "Chaises empilables",
+    "Whass et Fluit libèrent la salle après usage."
+   ],
+   [
+    "Fauteuils d'auditorium fixes",
+    "Sur demande, à confirmer avec ACTIU : le catalogue 2024 n'en contient pas."
+   ]
+  ],
+  "collections": [
+   "spacio",
+   "talent",
+   "trama",
+   "whass",
+   "fluit",
+   "passport"
+  ],
+  "a_valider": "Fauteuils d'auditorium fixes"
+ },
+ {
+  "cle": "acoustique",
+  "nom": "Bureaux insonorisés pour l'industrie",
+  "intro": "Du calme, posé là où il y a du bruit.",
+  "image": "qyos-1",
+  "items": [
+   [
+    "Cabines Qyos",
+    "Parois vitrées, ventilation, éclairage LED, connectivité, panneaux pré-assemblés."
+   ],
+   [
+    "Qyos 100 déplaçable",
+    "Levage et transport intégrés."
+   ],
+   [
+    "Panneaux acoustiques Folia",
+    "Panneaux coniques qui isolent un espace du bruit."
+   ],
+   [
+    "Cloisons 360º et Link",
+    "Panneaux pivotants ou modules de différentes hauteurs."
+   ],
+   [
+    "Fauteuil Badminton",
+    "Haut dossier enveloppant qui crée une bulle de calme."
+   ]
+  ],
+  "collections": [
+   "qyos",
+   "folia",
+   "360",
+   "link",
+   "badminton"
+  ]
+ }
+]
