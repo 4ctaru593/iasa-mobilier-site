@@ -1,7 +1,7 @@
 <?php
 // Version Hostinger (PHP mutualisé) de api/demande.js : même formulaire, même réponse.
 // Réglages : définir DEST_EMAIL et FROM_EMAIL ci-dessous (FROM_EMAIL doit être une adresse du domaine, créée dans hPanel).
-const DEST_EMAIL = 'contact@iasa.cm';           // A VALIDER
+const DEST_EMAIL = 'contact@iasa.cm';           // validé le 08/12/2026
 const FROM_EMAIL = 'site@iasamobilier.cm';      // A VALIDER : boîte créée sur Hostinger
 const MAX = 8 * 1024 * 1024;
 

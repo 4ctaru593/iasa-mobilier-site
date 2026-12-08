@@ -134,7 +134,7 @@ function footer() {
    <div><h2>Nous joindre</h2><ul>
     <li><a href="${wa("Bonjour IASA, j'ai un projet d'aménagement.")}" rel="noopener">WhatsApp ${esc(SITE.telephone)}</a></li>
     <li><a href="tel:${SITE.telephone.replace(/\s/g, "")}">${esc(SITE.telephone)}</a></li>
-    <li><!-- A VALIDER : e-mail --><a href="mailto:${SITE.email}">${esc(SITE.email)}</a></li>
+    <li><a href="mailto:${SITE.email}">${esc(SITE.email)}</a></li>
     <li>${esc(SITE.adresse)}</li>
     <li><a href="/demande/">Demander une étude</a></li>
     <li><a href="/services/">Nos services</a></li>
