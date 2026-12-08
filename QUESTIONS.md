@@ -9,7 +9,7 @@ Chaque point est balisé `<!-- A VALIDER -->` ou `<!-- OFFRE A VALIDER -->` dans
 - Showroom non opérationnel : aucune adresse affichée ; l'entrée « Voir les matériaux » devient « Échantillons ou rendez-vous ».
 
 ## À trancher avant la mise en ligne
-1. **WhatsApp définitif** (+237 699 946 913, repris du brief). E-mail contact@iasa.cm validé par David le 08/12/2026 ; il reçoit aussi les demandes. → `data/site.json`, `api/demande.php`, variable `DEST_EMAIL` sur Vercel.
+1. ~~Contacts~~ : WhatsApp +237 699 946 913 et e-mail contact@iasa.cm validés par David le 08/12/2026 (l'e-mail reçoit les demandes). → `data/site.json`, `api/demande.php`, variable `DEST_EMAIL` sur Vercel.
 2. **Offre d'entrée** : relevé ou plan 2D offert ? À partir de combien de postes ? Emplacement prévu dans le héro et la page Services.
 3. **Tranches de budget** du formulaire : < 10 M, 10–50 M, 50–150 M, > 150 M FCFA (proposition du brief). → `data/site.json`.
 4. **Fauteuils d'auditorium fixes** : IASA peut-elle en fournir via ACTIU ? Le catalogue 2024 n'en contient pas. → `data/materiaux.json`.
