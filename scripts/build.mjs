@@ -417,7 +417,7 @@ ${ctaBand(`Un projet avec ${c.nom} ?`, "Dites-nous combien de pièces et où. No
   page({
     url, title: `${c.nom} · ${u.nom} ACTIU au Cameroun · IASA`,
     desc: `${c.description} Collection ${c.nom} (design ${c.design}), distribuée au Cameroun par IASA : devis livré et posé.`.slice(0, 300),
-    og: p0.big, body, active: "collections",
+    og: `/img/og/${c.slug}.jpg`, body, active: "collections",
     preload: `<link rel="preload" as="image" imagesrcset="${p0.small} ${p0.sw}w, ${p0.big} ${p0.bw}w" imagesizes="(max-width:960px) 92vw, 58vw" fetchpriority="high">`,
     jsonld: [crumbLD(cr), { "@context": "https://schema.org", "@type": "Product", name: c.nom, description: c.description, brand: { "@type": "Brand", name: "ACTIU" }, manufacturer: { "@type": "Organization", name: "ACTIU Berbegal y Formas, S.A." }, category: u.nom, image: ordered.slice(0, 4).map((n) => abs(photo(c.slug, n).big)), url: abs(url) }],
   });
@@ -499,7 +499,7 @@ ${ctaBand("Voir et toucher les finitions ?", "Nous vous apportons les échantill
     url: "/cabines-insonorisees/", active: "cabines",
     title: "Cabines insonorisées Qyos au Cameroun · usines, centres d'appels, hôpitaux · IASA",
     desc: "Cabines Qyos ACTIU : parois vitrées, ventilation, LED, connectivité, montage rapide. Pour l'atelier, le centre d'appels, l'hôpital ou la banque.",
-    og: photo("qyos", 1).big,
+    og: "/img/og/qyos.jpg",
     body: `<div class="dark">${crumbs([["Accueil", "/"], ["Cabines insonorisées", "/cabines-insonorisees/"]])}
 <section class="ptitle"><div class="wrap cab-split"><div><p class="kicker">Cabines insonorisées Qyos</p><h1 class="h2" style="font-size:clamp(38px,5.4vw,84px)">${split("Le calme, posé au milieu de l'atelier ou de l'open space.")}</h1><p class="lead">Une pièce dans la pièce, montée en quelques heures, sans travaux. Formats Qyos 100, 150, 200 et 400.</p>
 <div class="btns" style="margin-top:28px"><a class="btn" href="/demande/?produit=qyos">Demander une cabine pour mon site</a>${addBtn(q).replace('class="btn or"', 'class="btn ghost"')}</div></div>

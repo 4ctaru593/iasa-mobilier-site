@@ -20,7 +20,7 @@ Après toute modification de `data/` ou de `scripts/build.mjs` : relancer `node 
 5. Tester le formulaire de bout en bout (avec pièce jointe) et l'aperçu WhatsApp d'une page produit.
 
 ## Passage en production sur Hostinger
-1. Dans `data/site.json` : `SITE_URL` = `https://iasamobilier.cm`, `SITE_LIVE` = `true`, puis `node scripts/build.mjs`.
+1. Dans `data/site.json` : `SITE_URL` = `https://iasamobilier.cm` (actuellement l’URL Vercel de test), `SITE_LIVE` = `true`, puis `node scripts/build.mjs`.
 2. Dans `api/demande.php` : renseigner `DEST_EMAIL` et `FROM_EMAIL` (boîte créée dans hPanel sur le domaine).
 3. Envoyer par FTP ou par le gestionnaire de fichiers le contenu du dossier dans `public_html/`, **sans** `scripts/`, `data/`, `api/demande.js`, `vercel.json`, `.vercelignore`.
 4. Vérifier que `.htaccess` est bien présent (fichier caché) : il gère la page 404, l'URL `/api/demande` et le cache.
