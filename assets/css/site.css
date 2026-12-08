@@ -250,7 +250,7 @@ a.chip:hover{border-color:var(--ink)}
 .foot li{margin:6px 0}
 .foot a{text-decoration:none}.foot a:hover{color:var(--or)}
 .foot .logo{width:130px;margin-bottom:18px}
-.foot .legal{margin-top:60px;padding-top:24px;border-top:1px solid #33302C;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--on-dark-mut);font-size:13px}
+.foot .legal{margin-top:60px;padding:24px 84px 0 0;border-top:1px solid #33302C;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--on-dark-mut);font-size:13px}
 @media (max-width:860px){.foot .cols{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.foot .cols{grid-template-columns:1fr}}
 
@@ -430,3 +430,6 @@ input[type=range]{width:100%;accent-color:var(--or-t);min-height:32px}
 }
 @media print{.top,.foot,.wa-float,.drawer,.filters{display:none}}
 @media (max-width:480px){.btn{white-space:normal;text-align:center}}
+
+@media(max-width:760px){.foot li{margin:0}.foot li a{display:inline-flex;align-items:center;min-height:44px}.foot .legal{padding:24px 0 84px}}
+a,button,input,select,textarea,summary{scroll-margin-top:100px;scroll-margin-bottom:90px}

@@ -212,6 +212,7 @@ const asks = () => `<section class="sec dark" id="demande-bloc"><div class="wrap
   <a class="ask" href="/demande/?type=appel-offres"><b>Un appel d'offres</b><span>Transmettez votre DAO : nous chiffrons le mobilier livré et posé.</span><i>Transmettre un DAO →</i></a>
   <a class="ask" href="/demande/?type=echantillons"><b>Des échantillons ou un rendez-vous</b><span>Voir les finitions et les matériaux avant de décider. Nous venons à vous.</span><i>Demander un rendez-vous →</i></a>
  </div>
+ <div class="btns" style="margin-top:36px"><a class="btn or" href="/demande/">Demander une étude ${I.arrow}</a><a class="btn wa" href="${wa("Bonjour IASA, j'ai un projet d'aménagement.")}" rel="noopener">${I.wa} Écrire sur WhatsApp</a></div>
 </div></section>`;
 
 // ---------- données d'ambiance ----------
@@ -259,11 +260,11 @@ const ROOMS = [
 
   const body = `
 <section class="hero">
- ${img("noom-10-20", 3, "Hall d'accueil aménagé avec des fauteuils Noom ACTIU et un mur végétal", { eager: true, sizes: "100vw" })}
+ ${img("noom-10-20", 3, "Hall d'accueil aménagé avec des fauteuils Noom ACTIU et un mur végétal", { eager: true, sizes: "(orientation:portrait) 175vh, 100vw" })}
  <div class="wrap">
   <p class="badge"><i></i>${esc(SITE.statut)} · Akwa, Douala</p>
   <h1>${split("Mobilier professionnel pour les entreprises au Cameroun")}</h1>
-  <p class="lead">Nous aménageons, dessinons et équipons vos espaces avec le mobilier espagnol ACTIU. Du plan à l'installation, un seul interlocuteur.</p>
+  <p class="lead">Nous aménageons, dessinons et équipons vos espaces avec les 57 collections du fabricant espagnol ACTIU. Du plan à l'installation, un seul interlocuteur.</p>
   <!-- OFFRE A VALIDER : accroche « plan d'implantation 2D offert pour tout projet de plus de X postes » -->
   <div class="btns"><a class="btn" href="/demande/">Demander une étude ${I.arrow}</a><a class="btn wa" href="${wa("Bonjour IASA, je souhaite aménager nos bureaux.")}" rel="noopener">${I.wa} Écrire sur WhatsApp</a></div>
  </div>
@@ -340,7 +341,7 @@ ${asks()}`;
 
   const h0 = photo("noom-10-20", 3);
   page({
-    preload: `<link rel="preload" as="image" imagesrcset="${h0.small} ${h0.sw}w, ${h0.big} ${h0.bw}w" imagesizes="100vw" fetchpriority="high">`,
+    preload: `<link rel="preload" as="image" imagesrcset="${h0.small} ${h0.sw}w, ${h0.big} ${h0.bw}w" imagesizes="(orientation:portrait) 175vh, 100vw" fetchpriority="high">`,
     url: "/",
     title: "Mobilier professionnel pour les entreprises au Cameroun · IASA, distributeur officiel ACTIU",
     desc: "IASA aménage, dessine et équipe vos bureaux au Cameroun avec le mobilier espagnol ACTIU : plan, import, livraison et installation. Douala et Yaoundé.",
