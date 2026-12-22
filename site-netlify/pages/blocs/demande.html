@@ -1,0 +1,121 @@
+<section class="sec ask" id="demande">
+ <div class="wrap">
+  <div class="hd"><div><h2>Demander une étude</h2><p>Envoyez votre sélection, même approximative. Un conseiller IASA vous rappelle pour préciser les quantités, les finitions et le calendrier.</p></div></div>
+  <div class="quote">
+   <div class="askl"><figure class="hum" style="margin:0 0 20px"><img src="/img/h-accord.webp" alt="Photo d'illustration : poignée de main entre partenaires" loading="lazy"><figcaption>Photo d'illustration</figcaption></figure>
+   <aside class="selbox" aria-label="Ma sélection">
+    <h3>Ma sélection <span class="cnt" data-count>0</span></h3>
+    <p class="hint">Les modèles ajoutés depuis le site apparaissent ici.</p>
+    <ul class="sel" id="sel"></ul>
+    <p class="none" id="none">Aucun modèle pour l'instant. Ajoutez des modèles ACTIU ou Ofifran depuis leurs pages, ou décrivez simplement votre projet.</p>
+   </aside></div>
+   <div>
+    <form class="f2" id="form" name="demande-etude" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+     <input type="hidden" name="form-name" value="demande-etude">
+     <p hidden><label>Ne pas remplir : <input name="bot-field"></label></p>
+     <input type="hidden" name="subject" data-remove-prefix value="Demande d'étude reçue sur le site IASA">
+     <input type="hidden" name="selection" id="fsel">
+     <input type="hidden" name="simulateur" id="fsim">
+     <ol class="fsteps" aria-label="Étapes du formulaire">
+      <li class="on" data-s="0"><i>1</i><span>Organisation</span></li>
+      <li data-s="1"><i>2</i><span>Besoin</span></li>
+      <li data-s="2"><i>3</i><span>Coordonnées</span></li>
+     </ol>
+
+     <fieldset class="fstep on" data-step="0">
+      <legend>Votre organisation</legend>
+      <label class="fr"><span>Société ou institution <i>*</i></span><input name="societe" autocomplete="organization" required placeholder="ex. Hôtel du Littoral, Ministère de…"></label>
+      <div class="fr"><span>Secteur d'activité <i>*</i></span>
+       <div class="pills" id="fsec" role="radiogroup" aria-label="Secteur d'activité"></div>
+       <input type="hidden" name="secteur" required>
+      </div>
+      <div class="fr2">
+       <label class="fr"><span>Ville du projet</span><select name="ville"><option>Douala</option><option>Yaoundé</option><option>Garoua</option><option>Bafoussam</option><option>Kribi</option><option>Limbé</option><option>Autre ville au Cameroun</option><option>Hors Cameroun</option></select></label>
+       <label class="fr"><span>Type de projet</span><select name="type" id="type"><option>Nouveau siège ou nouveaux locaux</option><option>Renouvellement du mobilier</option><option>Extension d'un parc existant</option><option>Appel d'offres</option></select></label>
+      </div>
+      <div class="fnav"><span class="note"><span style="color:var(--or-t)">*</span> obligatoire</span><button class="btn" type="button" data-next>Continuer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+     </fieldset>
+
+     <fieldset class="fstep" data-step="1">
+      <legend>Votre besoin</legend>
+      <div class="fr"><span>Ce que vous attendez de nous <i>*</i></span>
+       <div class="pills multi" id="fsvc">
+        <label><input type="radio" name="service" value="Aménagement sur mesure des espaces" checked><span>Aménagement complet</span></label>
+        <label><input type="radio" name="service" value="Plan architectural et design d'espace"><span>Plan et design seulement</span></label>
+        <label><input type="radio" name="service" value="Vente de mobilier"><span>Achat de mobilier</span></label>
+       </div>
+      </div>
+      <div class="fr"><span>Marques qui vous intéressent</span>
+       <div class="pills multi">
+        <label><input type="radio" name="marques" value="ACTIU et Ofifran" checked><span>Conseillez-moi</span></label>
+        <label><input type="radio" name="marques" value="ACTIU"><span>ACTIU</span></label>
+        <label><input type="radio" name="marques" value="Ofifran"><span>Ofifran</span></label>
+       </div>
+      </div>
+      <div class="fr"><span>Espaces à équiper</span>
+       <div class="pills multi" id="fesp">
+        <label><input type="checkbox" name="espaces" value="Bureaux et open space"><span>Bureaux, open space</span></label>
+        <label><input type="checkbox" name="espaces" value="Direction"><span>Direction</span></label>
+        <label><input type="checkbox" name="espaces" value="Salles de réunion"><span>Réunion</span></label>
+        <label><input type="checkbox" name="espaces" value="Accueil et lounge"><span>Accueil, lounge</span></label>
+        <label><input type="checkbox" name="espaces" value="Salle d'attente"><span>Attente</span></label>
+        <label><input type="checkbox" name="espaces" value="Auditorium ou salle de conférence"><span>Auditorium</span></label>
+        <label><input type="checkbox" name="espaces" value="Cabines insonorisées"><span>Cabines insonorisées</span></label>
+        <label><input type="checkbox" name="espaces" value="Rangement et casiers"><span>Rangement, casiers</span></label>
+        <label><input type="checkbox" name="espaces" value="Formation"><span>Formation</span></label>
+        <label><input type="checkbox" name="espaces" value="Cafétéria"><span>Cafétéria</span></label>
+       </div>
+      </div>
+      <div class="fr3">
+       <label class="fr"><span>Effectif</span><input name="effectif" inputmode="numeric" placeholder="ex. 120"></label>
+       <label class="fr"><span>Surface (m²)</span><input name="surface" inputmode="numeric" placeholder="ex. 1 500"></label>
+       <label class="fr"><span>Échéance</span><select name="delai"><option>Dans les 3 mois</option><option>Dans 3 à 6 mois</option><option>Au-delà de 6 mois</option><option>Pas encore définie</option></select></label>
+      </div>
+      <label class="fr"><span>Budget indicatif</span><select name="budget"><option>Pas encore défini</option><option>Moins de 10 millions FCFA</option><option>10 à 50 millions FCFA</option><option>50 à 150 millions FCFA</option><option>Plus de 150 millions FCFA</option></select></label>
+      <label class="fr"><span>Votre projet en quelques mots</span><textarea name="msg" placeholder="Étages, contraintes, coloris souhaités, références vues sur le site…"></textarea></label>
+      <label class="fr ffile"><span>Joindre un plan ou un cahier des charges <small>PDF ou image, 8 Mo maximum</small></span><input type="file" name="plan" accept=".pdf,image/*"></label>
+      <div class="fnav"><button class="btn ghost" type="button" data-prev>Retour</button><button class="btn" type="button" data-next>Continuer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+     </fieldset>
+
+     <fieldset class="fstep" data-step="2">
+      <legend>Vos coordonnées</legend>
+      <div class="fr2">
+       <label class="fr"><span>Nom et prénom <i>*</i></span><input name="nom" autocomplete="name" required></label>
+       <label class="fr"><span>Fonction</span><input name="fonction" autocomplete="organization-title" placeholder="ex. Directeur administratif"></label>
+      </div>
+      <div class="fr2">
+       <label class="fr"><span>Téléphone <i>*</i></span><input name="tel" type="tel" autocomplete="tel" placeholder="+237 6XX XX XX XX" required></label>
+       <label class="fr"><span>E-mail professionnel <i id="emreq" hidden>*</i></span><input name="email" type="email" autocomplete="email" placeholder="nom@entreprise.cm"></label>
+      </div>
+      <div class="fr"><span>Comment préférez-vous être recontacté ?</span>
+       <div class="pills multi">
+        <label><input type="radio" name="contact" value="WhatsApp" checked><span>WhatsApp</span></label>
+        <label><input type="radio" name="contact" value="Appel"><span>Appel</span></label>
+        <label><input type="radio" name="contact" value="E-mail"><span>E-mail</span></label>
+       </div>
+      </div>
+      <div class="frec" id="frec" aria-live="polite"></div>
+      <label class="fchk"><input type="checkbox" name="accord" value="oui" required><span>J'accepte qu'IASA utilise ces informations pour me recontacter au sujet de ce projet. <a href="/confidentialite/" target="_blank" style="text-decoration:underline">En savoir plus</a> <i>*</i></span></label>
+      <div class="fnav"><button class="btn ghost" type="button" data-prev>Retour</button><button class="btn" type="submit" id="fsend">Envoyer ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+     </fieldset>
+
+     <div class="sent" id="ready" aria-live="polite" tabindex="-1">
+      <b id="rtitle">Demande envoyée</b>
+      <p id="rtext">Un conseiller IASA vous recontacte pour préciser le projet.</p>
+      <div class="r"><a class="btn lt" id="wa" target="_blank" rel="noopener">Envoyer aussi par WhatsApp</a><a class="btn lt ghost" id="mail">Envoyer par e-mail</a><button class="btn lt ghost" type="button" id="copy">Copier le texte</button></div>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div class="contact">
+   <div><h3>Bureaux</h3><p>273, rue Prince de Galles, Akwa<br>BP 682 Douala, Cameroun</p><a class="map" href="https://www.google.com/maps/search/?api=1&query=273+rue+Prince+de+Galles+Akwa+Douala" target="_blank" rel="noopener">Ouvrir dans Google Maps ↗</a></div>
+   <div><h3>Téléphone et WhatsApp</h3><p><a href="tel:+237699946913">+237 699 946 913</a><br><a href="tel:+237699964700">+237 699 964 700</a></p></div>
+   <div><h3>E-mail</h3><p><a href="mailto:contact@iasa-cameroun.com">contact@iasa-cameroun.com</a></p></div>
+  </div>
+  <div class="rfp">
+   <a href="#demande" data-svc="Aménagement sur mesure des espaces"><b>Un projet d'aménagement</b><span>Nouveaux locaux, nouvel étage, renouvellement : relevé, plan et chiffrage.</span><em>Demander une étude</em></a>
+   <a href="mailto:contact@iasa-cameroun.com?subject=Appel%20d'offres%20mobilier"><b>Un appel d'offres</b><span>Envoyez votre DAO : la réponse comprend fiches techniques, certificats du fabricant et délais.</span><em>Transmettre un DAO</em></a>
+   <a href="mailto:contact@iasa-cameroun.com?subject=Rendez-vous%20mat%C3%A9riaux%20et%20finitions"><b>Voir les matériaux</b><span>Tissus, plateaux et coloris se choisissent avec un conseiller, sur rendez-vous à Akwa.</span><em>Prendre rendez-vous</em></a>
+  </div>
+ </div>
+</section>

@@ -1,0 +1,500 @@
+{
+ "base": "https://www.ofifran.com/wp-content/uploads/",
+ "familles": [
+  {
+   "cle": "sur-mesure",
+   "nom": "Tables de conseil sur mesure",
+   "phrase": "Une table dessinée pour votre salle, pas l'inverse."
+  },
+  {
+   "cle": "direction",
+   "nom": "Direction en bois",
+   "phrase": "Bureaux et tables plaqués noyer, chêne ou frêne, fabriqués par des ébénistes."
+  },
+  {
+   "cle": "classique",
+   "nom": "Direction classique",
+   "phrase": "Marqueterie, hêtre massif et cuir pour les cabinets et les présidences."
+  },
+  {
+   "cle": "accueil",
+   "nom": "Banques d'accueil",
+   "phrase": "Des comptoirs dimensionnés pour votre hall."
+  },
+  {
+   "cle": "fauteuils",
+   "nom": "Fauteuils en cuir et bois",
+   "phrase": "Une assise de sellier pour la direction et le conseil."
+  },
+  {
+   "cle": "salons",
+   "nom": "Salons de réception",
+   "phrase": "Canapés, fauteuils et tables basses assortis aux bureaux."
+  }
+ ],
+ "collections": [
+  {
+   "slug": "tailor-made",
+   "nom": "Tailor Made",
+   "famille": "sur-mesure",
+   "type": "Tables de conseil sur mesure",
+   "designer": "Ofifran Studio",
+   "resume": "Tables de conseil fabriquées à la demande : en U, en V, en O, en fer à cheval, en tonneau ou rectangulaires.",
+   "texte": "Chaque table de conseil est étudiée comme une pièce unique. Forme, dimensions, finition et équipement technique se décident avec votre architecte, puis la table est fabriquée à l'atelier.",
+   "points": [
+    "Formes : U ou V, O, fer à cheval, tonneau, rectangle",
+    "Dimensions et finitions à la demande",
+    "Courant, données et audiovisuel intégrés au plateau",
+    "Étude avec les architectes et les designers du projet"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/tailor-made/",
+   "images": [
+    "2026/12/Sala-ejecutiva-con-mesa-curva-de-nogal.webp",
+    "2026/12/Sala_de_reuniones__m_rmol_y_madera.webp",
+    "2026/12/tailormade-u-con.webp",
+    "2026/12/tailormade-herradura.webp",
+    "2026/12/Mesa_O_transparente-1.webp",
+    "2026/12/tailormade-tonel-con.webp",
+    "2026/12/tailormade-rectangular.webp"
+   ]
+  },
+  {
+   "slug": "tola",
+   "nom": "Tola",
+   "famille": "direction",
+   "type": "Bureau de direction et table de réunion",
+   "designer": "Dorigo Design",
+   "resume": "Plateau de 80 mm en noyer américain, quatre colonnes inclinées : la pièce signature d'Ofifran.",
+   "texte": "Bureaux de direction avec meuble latéral et tables de réunion, plaqués noyer américain par les ébénistes de la marque. Les câbles descendent dans un pied dont l'habillage se retire grâce à des aimants.",
+   "points": [
+    "Plateau plaqué noyer américain, 80 mm",
+    "Pieds inclinés de 110 mm",
+    "Passage de câbles caché dans le pied",
+    "Meuble latéral avec tiroirs et étagères"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/tola/",
+   "images": [
+    "2022/06/Prim_043.jpg",
+    "2022/06/Prim_044.jpg",
+    "2021/11/Cenital-mesa-Tola-Nogal-Natural-con-mueble-auxiliar-lacado-negro-y-Channel-topo-19.jpg",
+    "2021/11/Mesa-Tola-Channel-Nogal-Natural-con-mueble-auxiliar-lacado-Negro-29.jpg",
+    "2021/11/Mesa-Juntas-Tola-Nogal-Natural-Channel-Bronx-Taupe-40.jpg",
+    "2021/11/Detalle-Mesa-Tola-con-mueble-auxiliar-lacado-Negro-13.jpg",
+    "2021/11/Detalle-electrificacion-Tola-Nogal-Natural-50.jpg",
+    "2021/11/Mesa-de-juntas-cuadrada-Tola-Nogal-Natural-y-Channel-Bronx-Elefante-38.jpg"
+   ]
+  },
+  {
+   "slug": "gallery",
+   "nom": "Gallery",
+   "famille": "direction",
+   "type": "Bureau de direction",
+   "designer": "Dorigo Design",
+   "resume": "Géométrie mesurée, plateau de 40 mm plaqué noyer, meuble latéral intégré.",
+   "texte": "Un bureau de direction contemporain aux lignes tendues, avec meuble latéral intégré : tiroirs au centre, étagères ouvertes de chaque côté. La collection existe aussi en table de réunion.",
+   "points": [
+    "Plateau de 40 mm plaqué noyer américain",
+    "Meuble latéral intégré",
+    "Table de réunion assortie",
+    "Plusieurs teintes de noyer et de structure"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/gallery/",
+   "images": [
+    "2022/04/Despacho-ejecutivo-Gallery-nogal-natural-estructura-tecnoblack-y-piel-gris-piedra-01.jpg",
+    "2022/04/Gallery-Channel-nogal-espresso-technoblack-piel-blanca-PI07-21.jpg",
+    "2022/04/Gallery-Juntas-noir-tecnoblack-Channel-piel-burdeos-31.jpg",
+    "2022/04/Gallery-Channel-nogal-espresso-technoblack-piel-blanca-PI07-20.jpg",
+    "2022/04/Cenital_Detalle-cenital-mesa-reunion-Gallery-nogal-espreso-y-sillones-channel-17.jpg",
+    "2022/04/Gallery-nogal-espresso-cromo-02.jpg"
+   ]
+  },
+  {
+   "slug": "freeport",
+   "nom": "Freeport",
+   "famille": "direction",
+   "type": "Direction, réunion et comptoir",
+   "designer": "Dorigo Design",
+   "resume": "Une même ligne pour le bureau du dirigeant, la salle de réunion et le comptoir d'accueil.",
+   "texte": "Freeport relie la direction, la réunion et l'accueil. Les comptoirs sont habillés de Neolith, une pierre frittée, avec un éclairage LED indirect. Le meuble bas peut recevoir un réfrigérateur.",
+   "points": [
+    "Comptoir habillé de Neolith, 6 mm",
+    "Éclairage LED indirect",
+    "Côtés plaqués, assemblage à coupe d'onglet",
+    "Meuble bas avec ou sans réfrigérateur"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/freeport/",
+   "images": [
+    "2022/04/Ambiente-de-reunion-Freeport-nogal-italiano-y-sillones-Square-en-piel-cuero-03.jpg",
+    "2022/04/Despacho-mesa-redonda-Freeport-nogal-noir-y-sillones-Square-en-piel-gris-piedra-09.jpg",
+    "2022/04/Recepcion-con-mostrador-freeport-en-nogal-italiano-y-NeroMarquina-con-sillones-Square-32.jpg",
+    "2022/04/Recepcion-con-mostrador-freeport-lacado-gris-piedra-y-Carrara-con-sofas-gallery-33.jpg",
+    "2022/04/Freeport-mostrador-nogal-natural-cuarzo-carrara-Q61-35.jpg",
+    "2022/04/Freeport-nogal-natural-piel-burdeos-PI13-19.jpg",
+    "2022/04/Freeport-blanco-y-negro-04.jpg"
+   ]
+  },
+  {
+   "slug": "terra",
+   "nom": "Terra",
+   "famille": "direction",
+   "type": "Bureau et table de réunion",
+   "designer": "Arnau Reyna",
+   "resume": "Un piètement en retrait qui fait flotter le plateau. Lignes pures, bois clair.",
+   "texte": "Système de tables configurables, du bureau de direction à la grande table de réunion. Le dessin joue sur l'écart entre le pied et le plateau.",
+   "points": [
+    "Bureau, table de réunion, rangement assorti",
+    "Composition modulaire",
+    "Passe-câbles intégré"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/office/terra/",
+   "images": [
+    "2023/06/Terra.jpg",
+    "2023/04/OFIFRAN-2022-9-8989.png",
+    "2023/04/OFIFRAN-2022-9-8984.png",
+    "2023/06/Detalle-Terra-direccional-fresno-arena-53.png",
+    "2023/04/OFIFRAN-2022-9-9000.png",
+    "2023/06/Detalle-armario-Terra-fresno-arena-53.png"
+   ]
+  },
+  {
+   "slug": "bosco",
+   "nom": "Bosco",
+   "famille": "direction",
+   "type": "Bureau de direction et table de conseil",
+   "designer": "Arnau Reyna",
+   "resume": "Volumes de bois arrondis, inspirés de la matière brute.",
+   "texte": "Des volumes simples aux angles adoucis, en frêne teinté. La collection couvre le bureau de direction, la table de réunion et la grande table de conseil.",
+   "points": [
+    "Frêne en plusieurs teintes",
+    "Bureau, réunion et conseil",
+    "Rangements assortis"
+   ],
+   "source": "https://www.ofifran.com/en/bosco/",
+   "images": [
+    "2024/10/OF_1_BOSCO_AMB-1.webp",
+    "2024/10/OF_2_BOSCO_AMB-1.webp",
+    "2024/10/OF_BOSCO-DIRECCION_CIC.webp",
+    "2024/10/OF_BOSCO-TAYLOR-MADE_CIC.webp",
+    "2024/10/OF_2_BOSCO_DET.webp",
+    "2024/10/Bosco-Direccion-19-scaled.webp",
+    "2024/07/Bosco-Reunion-Fresno-tinte-Nogal-Channel-26-scaled.jpg",
+    "2024/07/Bosco-Mesa-de-reunion-Fresno-Castano-Channel-Light-01.jpg"
+   ]
+  },
+  {
+   "slug": "artmoble",
+   "nom": "Artmoble",
+   "famille": "classique",
+   "type": "Bureau présidentiel classique",
+   "designer": "Ofifran Studio",
+   "resume": "Marqueterie, ébénisterie et sellerie pour les cabinets d'apparat.",
+   "texte": "Le grand bureau classique : table présidentielle à quatre tiroirs, bibliothèques modulaires, sous-main en cuir ou en loupe en option. Une réponse aux cabinets ministériels et aux présidences qui ne veulent pas d'un bureau contemporain.",
+   "points": [
+    "Table présidentielle à quatre tiroirs, dont deux à serrure",
+    "Retour avec tiroirs et penderie",
+    "Sous-main en cuir ou en loupe en option",
+    "Bibliothèques modulaires"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/classic/artmoble/",
+   "images": [
+    "2022/04/Artmoble-Chester-noir-piel-gris-claro-PI11-59.jpg",
+    "2022/04/Artmoble-Band-diamond-nogal-espresso-piel-calabaza-PI16-57.jpg",
+    "2022/04/Artmoble-Ilius-noir-piel-gris-claro-PI11-55a.jpg",
+    "2022/04/Artmoble-Ilius-cerezo-piel-megra-PI01-51.jpg",
+    "2022/04/Artmoble-nogal-italiano-20.jpg",
+    "2022/04/Artmoble-nogal-italiano-piel-hielo-PI15-25.jpg"
+   ]
+  },
+  {
+   "slug": "artdeco",
+   "nom": "Artdeco",
+   "famille": "classique",
+   "type": "Bureau de direction Art déco",
+   "designer": "Vicent Martínez",
+   "resume": "L'Art déco relu avec un plateau de marqueterie à motif géométrique.",
+   "texte": "Plateau en marqueterie de mukali découpée au laser et assemblée par le marqueteur de la maison, hêtre massif, meubles modulaires assortis.",
+   "points": [
+    "Marqueterie de mukali à motif mosaïque",
+    "Hêtre massif",
+    "Meubles modulaires assortis",
+    "Électrification intégrée"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/classic/artdeco/",
+   "images": [
+    "2022/04/Artdeco-ilius-nogal-espresso-piel-burdeos-PI13-10.jpg",
+    "2022/04/Artdeco-ilius-nogal-natural-piel-burdeos-PI16-17.jpg",
+    "2022/04/Artdeco-ilius-4800x1600-20.jpg",
+    "2022/04/Artdeco-ilius-nogal-espresso-piel-burdeos-PI13-13.jpg",
+    "2022/04/Artdeco-nogal-espresso-piel-burdeos-PI13-15.jpg",
+    "2022/04/Artdeco-nogal-espresso-piel-ocre-PI17-08.jpg",
+    "2022/04/Detalle-electrificacion-Artdeco-26.jpg"
+   ]
+  },
+  {
+   "slug": "belesa",
+   "nom": "Belesa",
+   "famille": "classique",
+   "type": "Bureau de direction",
+   "designer": "Estelles Design",
+   "resume": "Plateau et côtés de 100 mm : une présence sobre, en chêne.",
+   "texte": "Un bureau de direction massif et épuré. Le plateau et les côtés font 100 mm d'épaisseur, plaqués chêne naturel.",
+   "points": [
+    "Plateau et côtés de 100 mm",
+    "Placage chêne naturel",
+    "Table de réunion et rangements assortis"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/classic/belesa/",
+   "images": [
+    "2022/04/Belesa-Channel-despacho-direccion-nogal-gris-46.jpg",
+    "2022/04/Belesa-Cala-despacho-direccion-espreso-marfil-42.jpg",
+    "2022/04/Belesa-Channel-Kbam-despacho-roble-blanco-45.jpg",
+    "2022/04/Belesa-Channel-mesa-direccion-nogal-gris-44.jpg",
+    "2022/05/OF_BELESA-1_REUNION_CAMB.jpg"
+   ]
+  },
+  {
+   "slug": "classic",
+   "nom": "Classic",
+   "famille": "classique",
+   "type": "Fauteuils de direction classiques",
+   "designer": "Ofifran Studio",
+   "resume": "Fauteuils de cabinet en hêtre massif et cuir.",
+   "texte": "Les fauteuils qui accompagnent les bureaux classiques : structure, accoudoirs et piètement fixe en hêtre massif, finition à pores ouverts ou fermés.",
+   "points": [
+    "Hêtre massif",
+    "Vernis à pores ouverts ou fermés",
+    "Bureau, visiteur et réunion"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/classic/classic/",
+   "images": [
+    "2022/04/Artmoble-nogal-italiano-piel-hielo-PI15-23.jpg",
+    "2022/04/Artseating-cerezo-piel-azul-PI03-04.jpg",
+    "2022/04/Artmoble-nogal-italiano-piel-hielo-PI15-22.jpg",
+    "2022/04/Artmoble-artseating-cerezo-piel-marfil-PI04-50.jpg"
+   ]
+  },
+  {
+   "slug": "classic-waiting",
+   "nom": "Classic Waiting",
+   "famille": "classique",
+   "type": "Salon de réception classique",
+   "designer": "Ofifran Studio",
+   "resume": "Canapés une, deux ou trois places pour l'antichambre et le salon d'apparat.",
+   "texte": "Pour recevoir dans le même registre que le bureau : canapés et fauteuils à structure en hêtre massif, garnis de cuir naturel ou écologique.",
+   "points": [
+    "Une, deux ou trois places",
+    "Hêtre massif",
+    "Cuir naturel ou écologique"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/classic/classic-waiting/",
+   "images": [
+    "2022/04/Artmoble-Bordon-espresso-piel-calabaza-PI16-48-1.jpg",
+    "2022/04/Artmoble-noir-piel-gris-piedra-13.jpg",
+    "2022/04/sillon-clasico-ofifran.jpg",
+    "2022/04/sillon-clasico-ambiente-artluxe.jpg"
+   ]
+  },
+  {
+   "slug": "niu",
+   "nom": "Niu",
+   "famille": "accueil",
+   "type": "Banque d'accueil",
+   "designer": "Pepe Font",
+   "resume": "Une banque d'accueil modulable : comptoir, point de service ou poste de travail.",
+   "texte": "Dessinée par un architecte, Niu s'adapte au hall d'un siège, à un guichet ou à un point de service. Le même module sert de comptoir ou de poste assis.",
+   "points": [
+    "Comptoir, point de service ou poste",
+    "Composition selon la largeur du hall"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/niu/",
+   "images": [
+    "2022/04/NIU-Kbam-hall-03.jpg",
+    "2022/04/NIU-Kado-hall-02.jpg",
+    "2022/04/NIU-Channel-recepcion-06.jpg",
+    "2022/04/principal-niu.jpg",
+    "2022/04/NIU-09.jpg",
+    "2022/04/NIU-10.jpg"
+   ]
+  },
+  {
+   "slug": "channel",
+   "nom": "Channel",
+   "famille": "fauteuils",
+   "type": "Fauteuil de direction",
+   "designer": "Dorigo Design",
+   "resume": "Trois hauteurs de dossier, cuir ou tissu, dos plaqué de bois naturel.",
+   "texte": "Le fauteuil signature de la marque. Le dos se commande tapissé ou plaqué de bois naturel, avec trois hauteurs de dossier et une version lounge.",
+   "points": [
+    "Trois hauteurs de dossier",
+    "Dos tapissé ou plaqué bois",
+    "Mécanisme synchronisé, réglage en hauteur",
+    "Base aluminium poli ou époxy noir"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/channel/",
+   "images": [
+    "2022/07/Channel-Capitone-Blanco-Nogal-natural-24-scaled.jpg",
+    "2022/07/Channel-Capitone-Blanco-Nogal-natural-33.jpg",
+    "2022/04/Channel-Bronx-Taupe-08.jpg",
+    "2022/04/Channel-Piel-Antracita-y-Marron-Claro-10.jpg",
+    "2022/04/Channel-Piel-Azul-y-Burdeos-09.jpg",
+    "2022/04/Channel-Piel-Burdeos-13-scaled.jpg",
+    "2022/04/Channel-Piel-Azul-16-scaled.jpg"
+   ]
+  },
+  {
+   "slug": "ilius",
+   "nom": "Ilius",
+   "famille": "fauteuils",
+   "type": "Fauteuil et canapé",
+   "designer": "Vicent Martínez",
+   "resume": "Une ossature en bois apparente qui dessine toute l'assise.",
+   "texte": "Le cadre en bois entoure la tapisserie et donne son caractère à la collection : fauteuil de direction, fauteuil visiteur et canapé.",
+   "points": [
+    "Ossature en bois apparente",
+    "Fauteuil haut, fauteuil bas, canapé"
+   ],
+   "source": "https://www.ofifran.com/en/ilius/",
+   "images": [
+    "2025/03/Familia-ILIUS-_resultado.webp",
+    "2025/03/Ilius-MO-005_resultado.webp",
+    "2025/03/Ilius-MO16-018_resultado-scaled.webp",
+    "2025/03/Ilius-MO46-005_resultado.webp",
+    "2025/03/Ilius-MO60-002_resultado.webp",
+    "2025/03/Ilius-MO46-006_resultado.webp"
+   ]
+  },
+  {
+   "slug": "square",
+   "nom": "Square",
+   "famille": "fauteuils",
+   "type": "Fauteuil de conseil et lounge",
+   "designer": "Dorigo Design",
+   "resume": "Un fauteuil carré, structure en bois, pour la table du conseil.",
+   "texte": "Structure en bois, cuir naturel ou tissu. Une version lounge complète les salons de direction.",
+   "points": [
+    "Structure en bois",
+    "Cuir naturel ou tissu",
+    "Version lounge"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/square/",
+   "images": [
+    "2022/04/Square-haya-piel-varios-10.jpg",
+    "2022/04/Detalle-silla-Square-Blanca-43..jpg",
+    "2022/04/Detalle-silla-Square-blanca-42.jpg",
+    "2022/04/Square-lounge-nogal-natural-mate-piel-blanca-09.jpg",
+    "2022/04/HOMEOFFICE-Square-lounge-Centoventi-17.jpg",
+    "2022/04/Ambiente-de-reunion-Freeport-nogal-italiano-y-sillones-Square-en-piel-cuero-03.jpg"
+   ]
+  },
+  {
+   "slug": "band",
+   "nom": "Band",
+   "famille": "fauteuils",
+   "type": "Fauteuil de direction",
+   "designer": "Dorigo Design",
+   "resume": "Structure en hêtre, base aluminium, piqûre Diamond en option.",
+   "texte": "Un fauteuil de direction de sellier : cuir grainé, cuir écologique ou tissu, avec une option de couture en losanges.",
+   "points": [
+    "Structure en hêtre",
+    "Base en aluminium",
+    "Cuir, cuir écologique ou tissu",
+    "Couture losange Diamond en option"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/band/",
+   "images": [
+    "2022/04/Band-nogal-espresso-piel-blanca.jpg",
+    "2022/04/Band-diamond-nogal-espresso-piel-blanca.jpg",
+    "2022/04/Band-piel-blanca.jpg",
+    "2022/04/HOMEOFFICE-Gallery-Band-28-.jpg"
+   ]
+  },
+  {
+   "slug": "senta",
+   "nom": "Senta",
+   "famille": "salons",
+   "type": "Canapé en bois",
+   "designer": "Dorigo Design",
+   "resume": "Une ossature de bois massive, des coussins libres et une tablette intégrée.",
+   "texte": "Des sections de bois portent l'assise et les coussins. Une, deux ou trois places, avec une tablette intégrée à la structure.",
+   "points": [
+    "Une, deux ou trois places",
+    "Tablette intégrée",
+    "Frêne en plusieurs teintes"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/seating/senta/",
+   "images": [
+    "2022/10/OFIFRAN-2-2022-10-9819_castanoFTF03.jpg",
+    "2022/10/OFIFRAN-2-2022-10-9825_arenaFTF010.jpg",
+    "2022/10/OFIFRAN-2-2022-10-9822_negroFTF015.jpg",
+    "2022/10/Senta%C2%B4-2-plazas-con-mesa-central-16.jpg",
+    "2022/10/Senta%C2%B4-sofa-una-plaza-04.jpg",
+    "2022/10/Detalle-Senta%C2%B4-sofa-03.jpg",
+    "2022/10/Detalle-Senta%C2%B4-sofa-nogalFTF08-07.jpg"
+   ]
+  },
+  {
+   "slug": "gallery-waiting",
+   "nom": "Gallery Waiting",
+   "famille": "salons",
+   "type": "Canapé d'attente",
+   "designer": "Dorigo Design",
+   "resume": "Canapés assortis aux bureaux Gallery, cuir et noyer.",
+   "texte": "Pour prolonger la direction jusqu'au salon d'attente : corps en bois tapissé, habillage plaqué noyer américain.",
+   "points": [
+    "Habillage noyer américain",
+    "Assorti aux bureaux Gallery",
+    "Plusieurs garnitures au choix"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/gallery-waiting/",
+   "images": [
+    "2022/04/Sofa-Gallery-con-estructura-technoblack-en-piel-camel-y-mesas-centoventi-lacadas-22.jpg",
+    "2022/04/Gallery-Centoventi-technoblack-piel-24.jpg",
+    "2024/01/Sofas-Gallery-32-1024x983.jpg",
+    "2022/04/sillas-de-oficina-gallery-1.jpg"
+   ]
+  },
+  {
+   "slug": "kbam",
+   "nom": "Kbam",
+   "famille": "salons",
+   "type": "Canapé et fauteuil relax",
+   "designer": "Ofifran Studio",
+   "resume": "Canapés généreux, fauteuil relax à trois positions en option.",
+   "texte": "Canapés deux ou trois places, fauteuil et pouf. Le fauteuil peut recevoir un mécanisme relax : assis, confort, allongé.",
+   "points": [
+    "Deux ou trois places, fauteuil, pouf",
+    "Mécanisme relax à trois positions en option",
+    "Pieds en bois"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/kbam/",
+   "images": [
+    "2022/04/KBAM-hall-01.jpg",
+    "2022/04/principal-kbam.jpg",
+    "2022/05/OFIFRAN-2022-5-1665-scaled.jpg",
+    "2022/05/OFIFRAN-2022-5-1662.jpg",
+    "2022/04/KBAM-detalle-01.jpg"
+   ]
+  },
+  {
+   "slug": "centoventi",
+   "nom": "Centoventi",
+   "famille": "salons",
+   "type": "Tables basses en pierre frittée ou laquées",
+   "designer": "Dorigo Design",
+   "resume": "Tables basses à plateau Neolith ou laqué mat.",
+   "texte": "Les tables qui complètent les salons Ofifran, avec un plateau en Neolith de 12 mm ou en MDF laqué mat.",
+   "points": [
+    "Neolith, 12 mm",
+    "MDF laqué mat, 16 mm"
+   ],
+   "source": "https://www.ofifran.com/en/office-furniture/directional/centoventi/",
+   "images": [
+    "2022/04/Mesas-centoventi-lacadas-en-blanco-y-negro-06.jpg",
+    "2022/04/Sofa-Gallery-con-estructura-technoblack-en-piel-camel-y-mesas-centoventi-lacadas-22.jpg",
+    "2022/04/Gallery-Centoventi-technoblack-piel-24.jpg",
+    "2022/07/centoventi-prim.jpg",
+    "2022/04/KBAM-contract-05.jpg"
+   ]
+  }
+ ]
+}

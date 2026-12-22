@@ -1,0 +1,11 @@
+{
+  "name": "iasa-mobilier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/construire.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
