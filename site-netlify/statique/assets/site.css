@@ -158,7 +158,9 @@ p{margin:0;text-wrap:pretty}
 
 /* visite : un étage, pièce par pièce (signature : le plan de situation) */
 :root{--serif:"Archivo",Georgia,serif;--night:#12110f;--n1:#161513;--n2:#1c1a18;--t1:#efe9de;--t2:#aaa398;--t3:#8a847a}
-.visit{position:relative;height:calc(var(--n,8)*115vh);background:var(--night)}
+.visit{position:relative;height:100svh;background:var(--night)}
+/* la visite ne s'étire que si on la demande : le contenu utile suit directement l'ouverture */
+.visit.go{height:calc(var(--n,8)*85vh)}
 .vstk{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--t1)}
 #gl,.vfb{position:absolute;inset:0;width:100%;height:100%}
 #gl{display:block}
@@ -205,7 +207,7 @@ p{margin:0;text-wrap:pretty}
  .mm{display:none}
  .vcap h2{font-size:32px}
 }
-@media (prefers-reduced-motion:reduce){.visit{height:auto}.vstk{position:relative;height:100svh}}
+@media (prefers-reduced-motion:reduce){.visit,.visit.go{height:auto}.vstk{position:relative;height:100svh}}
 /* bande nuit pour la maquette */
 .night{background:var(--n1);color:var(--t1)}
 .night .quiet h2{color:var(--t1)}.night .quiet h2 span{color:var(--t3)}
@@ -302,7 +304,6 @@ footer{background:var(--ink);color:#A7A29A;padding:64px 0 32px;font-size:14px}
 }
 @media (max-width:1180px){.bar nav{gap:18px}.logo small{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:52px}.steps::before,.steps::after{display:none}.steps li::before{top:-26px}.steps{padding-top:26px}}
 @media (max-width:980px){
- .bar nav,.bar .btn.cta-d{display:none}
  .idx-b{margin-left:auto}
  .index .body{grid-template-columns:minmax(0,1fr)}
  .hero{height:150vh}
@@ -703,51 +704,30 @@ h3{font-weight:700;letter-spacing:-.025em}
 @keyframes sw{from{opacity:0;transform:translateY(10px)}}
 .swap{animation:sw .5s var(--ease)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-/* =====  Refonte de décembre 2026 : deux marques, trois étapes  ===== */
-:root{--noyer:#2E2019;--noyer2:#3b2a21;--creme:#EBDDCB}
-.lbl{letter-spacing:.01em;text-transform:none;font-size:15px}
-.lbl::before{display:none}
+/* =====  Refonte de décembre 2026 : modèle iasa-actiu, plus Ofifran  ===== */
 .lg{display:block;height:auto}
-.vhero h1{max-width:12ch}
-.vhero .sub{font-size:20px;line-height:1.45;max-width:33ch}
-.vmeta{font-size:14.5px;line-height:1.5}.vmeta b{font-size:17px}
-.mani{padding:clamp(80px,10vw,150px) 0}
-.mani p.big{margin:0;text-align:left;max-width:26em;font-size:clamp(25px,3.3vw,50px);line-height:1.14;letter-spacing:-.035em}
-/* deux marques */
-.duo{display:grid;grid-template-columns:1fr 1fr}
-.duoc{position:relative;display:flex;align-items:flex-end;min-height:min(78svh,720px);padding:clamp(24px,4vw,60px);color:#fff;overflow:hidden;background:#1d1a17}
-.duoc+.duoc{background:var(--noyer)}
-.duoc .bg,.ph1 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.duoc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(18,14,11,.88),rgba(18,14,11,.5) 48%,rgba(18,14,11,.05) 82%)}
-.duoc>div{position:relative;z-index:2}
-.duoc h2{color:#fff;font-size:clamp(34px,4vw,62px);margin:22px 0 14px}
-.duoc p{font-size:17px;line-height:1.5;color:#e6ddd1;max-width:38ch;margin-bottom:24px}
-@media (hover:hover){.duoc:hover .bg{transform:scale(1.03)}}
-/* services et étapes */
-.svc{border-top:0}
-.svc1 h3{margin-top:0}
-.svc1:nth-child(2){transform:none}
-.etapes{list-style:none;margin:clamp(64px,8vw,120px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
-.etapes>li{padding:26px clamp(18px,2.4vw,40px) 0 0}
-.etapes>li+li{padding-left:clamp(18px,2.4vw,40px);border-left:1px solid var(--line2)}
-.etapes .no{display:block;font-weight:800;font-stretch:112%;font-size:clamp(84px,10vw,168px);line-height:.8;letter-spacing:-.06em;color:var(--or);margin-bottom:28px}
-.etapes h3{font-size:clamp(23px,2vw,30px);font-weight:800;letter-spacing:-.035em}
-.etapes p{color:var(--mut);margin:12px 0 18px}
-.etapes ul{list-style:none;margin:0;padding:0}
-.etapes ul li{padding:9px 0;border-top:1px solid var(--line2);font-size:15px;font-weight:600}
-/* Ofifran : fond noyer */
-.bois{background:var(--noyer);color:var(--creme)}
-.bois h2,.bois h3{color:#fff}
-.bois .svlead,.bois .tm p,.bois .cc p{color:#d3c1ad}
-.bois .lg{filter:brightness(0) invert(1);margin-bottom:22px}
+/* bandeau des pages intérieures */
+.ph1 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* entrées par profil */
+.profils{padding:clamp(56px,6vw,96px) 0 0}
+.pgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.pgr article{display:flex;flex-direction:column;padding:26px clamp(18px,2.4vw,40px) 6px 0}
+.pgr article+article{padding-left:clamp(18px,2.4vw,40px);border-left:1px solid var(--line2)}
+.pgr h3{font-size:clamp(23px,2vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.pgr p{color:var(--mut);margin:12px 0 18px}
+.pgr ul{list-style:none;margin:0 0 24px;padding:0;flex:1}
+.pgr li{padding:9px 0;border-top:1px solid var(--line2);font-size:15px;font-weight:600}
+.pgr .btn{width:100%}.pgr .more{align-self:flex-start;margin-top:16px}
+@media (max-width:980px){.pgr{grid-template-columns:minmax(0,1fr)}.pgr article,.pgr article+article{padding:24px 0 32px;border-left:0}.pgr article+article{border-top:1px solid var(--line2)}}
+/* trois étapes au lieu de cinq */
+.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps span{display:block;max-width:34ch}
+/* Ofifran : même habillage que le catalogue ACTIU */
+.ofi .lg{margin-bottom:22px}
 .tm{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:clamp(48px,6vw,88px)}
-.tmi{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--noyer2)}.tmi img{width:100%;height:100%;object-fit:cover}
+.tmi{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--tile)}.tmi img{width:100%;height:100%;object-fit:cover}
 .tm h3{font-size:clamp(26px,2.6vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.04;margin-bottom:16px}
-.pts{list-style:none;margin:20px 0 26px;padding:0}.pts li{padding:10px 0;border-top:1px solid rgba(235,221,203,.22);font-weight:600;font-size:15px}
-.bois .btn{background:var(--creme);border-color:var(--creme);color:var(--noyer)}.bois .btn:hover{background:var(--or);border-color:var(--or);color:#fff}
-.bois .pl{background:none;border-color:rgba(235,221,203,.4);color:#fff}.bois .pl[aria-pressed=true]{background:var(--or);border-color:var(--or)}
-.bois .cc h3 a:hover{color:var(--creme)}
-.bois .cc .ph{background:var(--noyer2)}
+.pts{list-style:none;margin:20px 0 26px;padding:0}.pts li{padding:10px 0;border-top:1px solid var(--line2);font-weight:600;font-size:15px}
 .suite{margin-top:36px}
 .cc .pl{width:44px;height:44px}
 /* ergonomie */
@@ -757,14 +737,12 @@ h3{font-weight:700;letter-spacing:-.025em}
 .ergg p{color:var(--mut);margin:12px 0 18px}
 .ergg .norme{color:var(--ink);font-size:14.5px;margin:auto 0 18px}.ergg .norme b{display:block;font-size:26px;letter-spacing:-.03em;font-weight:800}
 /* appels */
-.simt .wrap,.appel .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
-.simt h2,.appel h2{color:#fff;font-size:clamp(32px,3.8vw,58px);max-width:20ch}
-.simt p,.appel p{color:var(--t2);max-width:56ch;margin:18px 0 0;font-size:17px}
-.simt .btn{margin-top:28px}
+.appel .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+.appel h2{color:#fff;font-size:clamp(32px,3.8vw,58px);max-width:20ch}
+.appel p{color:var(--t2);max-width:56ch;margin:18px 0 0;font-size:17px}
 /* têtes de page */
 .ph1{position:relative;min-height:min(74svh,680px);display:flex;align-items:flex-end;color:#fff;background:#1d1a17;overflow:hidden}
 .ph1::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(18,14,11,.86),rgba(18,14,11,.35) 60%,rgba(18,14,11,.35))}
-.ph1.bois1{background:var(--noyer)}
 .ph1 .wrap{position:relative;z-index:2;width:100%;padding-top:130px;padding-bottom:clamp(36px,5vw,72px)}
 .ph1 h1{font-size:clamp(42px,6.2vw,100px);max-width:13ch;line-height:.94;margin:26px 0 18px;color:#fff}
 .ph1 p{font-size:19px;line-height:1.5;max-width:46ch;color:#eee6da}
@@ -777,25 +755,19 @@ h3{font-weight:700;letter-spacing:-.025em}
 .ancres .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}.ancres .wrap::-webkit-scrollbar{display:none}
 .ancres .chip{display:inline-flex;align-items:center;height:44px;border-radius:22px}
 .fam{padding:clamp(60px,7vw,110px) 0;scroll-margin-top:60px}
-.fam+.fam:not(.bois){border-top:1px solid var(--line)}
-.bois+.fam{border-top:0!important}
+.fam+.fam{border-top:1px solid var(--line)}
 .cgrid.n1{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cgrid.n1 .ph{aspect-ratio:16/10}
 .cgrid.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.cgrid.n5 .cc{grid-column:span 2}.cgrid.n5 .cc:nth-child(-n+2){grid-column:span 3}.cgrid.n5 .cc:nth-child(-n+2) .ph{aspect-ratio:4/3}
 .formes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .formes figure{margin:0}.formes img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;padding:10px}
 .formes figcaption{margin-top:10px;font-weight:700}
 .src{margin-top:32px;font-size:14px;color:var(--mut)}
-.simh .wrap{padding-top:140px;padding-bottom:0}.simh h1{color:#fff;font-size:clamp(34px,5vw,76px);max-width:18ch}.simh h1 span{color:#9a9287}
-.psim .planx .stk{padding-top:56px!important}
 .simple{min-height:70svh;padding-top:170px}.simple h1{font-size:clamp(40px,5.4vw,80px);margin-bottom:28px}.simple p{font-size:18px;max-width:62ch;margin-bottom:18px}.simple p a:not(.btn){text-decoration:underline}.simple .liens{display:flex;gap:10px;flex-wrap:wrap}
 /* lisibilité : gris trop clairs de la version précédente */
 :root{--faint:#756D62}
 .mtab,.fsteps li{color:var(--mut)}
 @media (max-width:980px){
- .duo,.tm,.ergg,.etapes{grid-template-columns:minmax(0,1fr)}
- .duoc{min-height:62svh}
- .etapes>li,.etapes>li+li{padding:22px 0 34px;border-left:0}.etapes>li+li{border-top:1px solid var(--line2)}
- .etapes .no{font-size:92px;margin-bottom:18px}
+ .tm,.ergg{grid-template-columns:minmax(0,1fr)}
  .cgrid.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid.n5 .cc,.cgrid.n5 .cc:nth-child(-n+2){grid-column:auto}.cgrid.n5 .cc:nth-child(-n+2) .ph{aspect-ratio:4/5}
  .formes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -804,7 +776,6 @@ h3{font-weight:700;letter-spacing:-.025em}
  .cc .ph .badge{display:none}
  .cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto!important}
  .cmp tr{padding:16px 0;border-bottom:1px solid var(--line2)}.cmp th,.cmp td{border:0;padding:3px 0}.cmp td::before{content:attr(data-m) " : ";font-weight:700;color:var(--ink)}
- .bois .cc p{display:block}
 }
 /* bouton + des cartes */
 .pl{flex:none;width:44px;height:44px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
@@ -812,8 +783,8 @@ h3{font-weight:700;letter-spacing:-.025em}
 .pl:hover{border-color:currentColor}
 .pl[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .pl[aria-pressed=true] svg{transform:rotate(45deg)}
-.bois .pl{background:none;border-color:rgba(235,221,203,.4);color:#fff}.bois .pl[aria-pressed=true]{background:var(--or);border-color:var(--or)}
 /* neuf univers : trois rangées de trois */
 @media (min-width:981px){.ut:nth-child(1),.ut:nth-child(2){grid-column:span 2;aspect-ratio:16/10}}
 .tm.seul{margin-bottom:0}.tm.seul p{color:var(--mut)}.tm.seul .pts li{border-top-color:var(--line2)}
 @media (max-width:640px){.vshade{background:linear-gradient(180deg,rgba(18,17,15,.55),rgba(18,17,15,0) 24%),linear-gradient(0deg,rgba(18,17,15,.94),rgba(18,17,15,.72) 45%,rgba(18,17,15,0) 85%)}}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr);overflow:visible;border-top:0;gap:18px}.steps li{border-top:2px solid var(--ink)}}

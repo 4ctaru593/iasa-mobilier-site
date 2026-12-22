@@ -6,9 +6,9 @@ const bloc = (nom) => readFileSync(new URL(`../pages/blocs/${nom}.html`, import.
 const tete = (sur, titre, texte, id = '') => `<div class="svhd"${id ? ` id="${id}"` : ''}><div><p class="lbl">${sur}</p><h2 class="sh">${titre}</h2></div><p class="svlead">${texte}</p></div>`;
 
 const ETAPES = [
-  ['Plan et études', "Nous relevons vos locaux, puis nous dessinons l'implantation en 2D et en 3D. Vous choisissez les gammes, les matières et les coloris sur plan.", ['Relevé sur site', 'Plan 2D et maquette 3D', 'Planche de finitions']],
-  ['Devis et bon de commande', 'Le devis est détaillé ligne par ligne, transport, dédouanement et pose compris. Le bon de commande fige les références et les quantités.', ['Prix livré et posé', 'Fiches techniques et certificats du fabricant', "Dossier pour vos appels d'offres"]],
-  ['Livraison et aménagement', "Le mobilier arrive d'Espagne, passe la douane et se monte chez vous. Nous réglons les postes et nous faisons la réception avec vous.", ['Import et dédouanement', 'Montage sur site', 'Réception poste par poste']],
+  ['Plan et études', 'Relevé de vos locaux, plan 2D, maquette 3D, matériaux et coloris'],
+  ['Devis et bon de commande', 'Prix livré et posé, puis commande aux usines en Espagne'],
+  ['Livraison et aménagement', 'Import, dédouanement, montage et réception sur site'],
 ];
 
 const carteOfi = (c, ctx, i = 0) => {
@@ -25,61 +25,70 @@ const ergonomie = `<section class="sec ergo" id="ergonomie" aria-label="Mobilier
   <article class="rv" style="--d:2"><h3>Des fauteuils de direction réglables</h3><p>Le fauteuil Channel d'Ofifran existe en trois hauteurs de dossier, avec mécanisme synchronisé et réglage en hauteur.</p><p class="norme"><b>ISO 9001 et 14001</b> certifications déclarées par Ofifran</p><a class="more" href="/ofifran/channel/">Voir Channel</a></article>
  </div></div></section>`;
 
+const service = ([n, titre, texte, points, bouton, href, valeur], i) => `<article class="svc1 rv"${i ? ` style="--d:${i}"` : ''}><span class="n">0${n}</span><h3>${titre}</h3><p>${texte}</p><ul>${points.map((x) => `<li>${x}</li>`).join('')}</ul><a class="btn${i === 1 ? '' : ' ghost'}" href="${href}"${valeur ? ` data-svc="${valeur}"` : ''}>${bouton}</a></article>`;
+
+const SERVICES = [
+  [1, "Plan architectural et design d'espace", "Relevé de vos locaux, plan d'implantation 2D, maquette 3D, choix des gammes ACTIU, des matériaux et des coloris. Vous validez avant la moindre commande.", ['Relevé sur site', "Plan d'implantation et circulation", 'Maquette 3D et planche de finitions'], 'Demander un plan', '#demande', "Plan architectural et design d'espace"],
+  [2, 'Aménagement sur mesure des espaces', "Commande à l'usine en Espagne, transport, dédouanement, livraison et installation. Un prix livré et posé.", ['Import et dédouanement gérés par IASA', 'Livraison et montage sur site', "Dossier technique pour vos appels d'offres"], 'Plan et équipement', '#demande', 'Aménagement sur mesure des espaces'],
+  [3, 'Vente de mobilier ACTIU certifié UE', "Vous savez déjà ce qu'il vous faut ? Choisissez dans les 57 collections ACTIU. IASA les chiffre, les livre et les installe.", ['Bureaux, chaises, rangements', 'Cabines insonorisées et cloisons', "Mobilier d'accueil, d'attente et d'auditorium"], 'Voir le catalogue', '#collections'],
+];
+
+// Chaque profil trouve sa réponse et son action sans traverser le catalogue.
+const PROFILS = `<section class="profils" id="profils" aria-label="Choisir votre profil"><div class="wrap">
+  ${tete('Votre projet', 'Par où commencer ?', 'Une entreprise, un ministère et un architecte ne posent pas les mêmes questions. Choisissez votre situation, le formulaire se règle en conséquence.')}
+  <div class="pgr">
+   <article class="rv"><h3>Vous équipez une entreprise</h3><p>Siège, agence, hôtel, clinique ou usine : il vous faut un prix complet et un seul responsable.</p><ul><li>Mobilier fabriqué par ACTIU, livré et installé par IASA</li><li>Un devis livré et posé, dédouanement compris</li><li>Une première estimation avec le simulateur</li></ul><a class="btn" href="#demande" data-profil="entreprise">Demander un devis</a><a class="more" href="#simulateur">Estimer mes besoins</a></article>
+   <article class="rv" style="--d:1"><h3>Vous préparez un marché public</h3><p>Ministère, administration ou établissement public : il vous faut un dossier vérifiable.</p><ul><li>Fiches techniques modèle par modèle</li><li>Normes EN 1335 et EN 527, certificats du fabricant</li><li>DAO à joindre directement au formulaire</li></ul><a class="btn" href="#demande" data-profil="institution">Transmettre un DAO</a><a class="more" href="#ergonomie">Voir les normes</a></article>
+   <article class="rv" style="--d:2"><h3>Vous êtes architecte d'intérieur</h3><p>Le projet reste le vôtre. Il vous faut des gammes, des finitions et du sur mesure.</p><ul><li>57 collections ACTIU et leurs matériaux</li><li>20 collections Ofifran, dont le sur mesure</li><li>Une sélection à composer et à faire chiffrer</li></ul><a class="btn" href="#demande" data-profil="architecte">Faire chiffrer une sélection</a><a class="more" href="#collections">Parcourir les collections</a></article>
+  </div></div></section>`;
+
+// Même ordre de lecture que la version iasa-actiu : visite, présentation, services, secteurs, catalogue, matériaux, cabines, simulateur, inspirations, fabricant, demande.
 export function accueil(ctx) {
   const { ofi, photo, logoOfifran } = ctx;
   const parSlug = (s) => ofi.collections.find((c) => c.slug === s);
+  const mesure = parSlug('tailor-made');
   return `${bloc('visite')}
+${PROFILS}
 <section class="mani" id="manifeste" aria-label="Qui nous sommes"><div class="wrap">
-  <p class="big" id="manitx">Meubles professionnels ergonomiques, distribués par IASA au Cameroun. ACTIU les conçoit et les fabrique en Espagne depuis 1968. IASA dessine vos espaces, commande le mobilier, le livre et l'installe.</p>
+  <p class="lbl">IASA × ACTIU</p>
+  <p class="big" id="manitx">Meubles professionnels ergonomiques, conçus et fabriqués en Espagne par ACTIU depuis 1968, distribués au Cameroun par IASA. ACTIU signe le mobilier de vos auditoriums, de vos bureaux et de vos salles de conseil. IASA vous le fournit, de l'étude du projet à l'installation.</p>
+  <div class="row">
+   <div><b class="tnum" data-to="57">0</b><span>collections ACTIU, du poste opératif à la salle du conseil</span></div>
+   <div><b class="tnum" data-to="305">0</b><span>photos issues du catalogue ACTIU Workplace</span></div>
+   <div><b>8</b><span>secteurs : hôtels, santé, télécoms, automobile, industrie, administrations…</span></div>
+  </div>
 </div></section>
 
-<section class="duo" id="marques" aria-label="Nos deux marques">
-  <a class="duoc" href="/actiu/"><img class="bg" src="/img/s4.webp" alt="Salle de réunion meublée en ACTIU" loading="lazy">
-   <div><img class="lg" src="/img/logos/actiu-blanc.svg" alt="ACTIU" width="174" height="32"><h2>L'étage entier</h2><p>Postes de travail, sièges, cabines insonorisées, accueil, formation. Du mobilier de série, normé et suivi dans la durée.</p><span class="vbtn pri">Voir les 57 collections ${FLECHE}</span></div></a>
-  <a class="duoc" href="/ofifran/"><img class="bg" src="${photo('tola')[0].g}" alt="Bureau de direction Tola d'Ofifran" loading="lazy">
-   <div><img class="lg inv" src="${logoOfifran}" alt="Ofifran" width="150" height="42"><h2>Le bureau du dirigeant</h2><p>Tables de conseil sur mesure, bureaux en noyer, fauteuils en cuir, salons. L'ébénisterie qu'ACTIU ne propose pas.</p><span class="vbtn sec">Voir les 20 collections ${FLECHE}</span></div></a>
-</section>
-
 <section class="sec svc" id="services" aria-label="Nos services"><div class="wrap">
-  ${tete('Nos services', 'Un projet, un interlocuteur', "Vous pouvez nous confier tout le projet ou seulement une partie. Dans les trois cas, c'est IASA qui répond de la commande à la pose.")}
+  ${tete('Mobilier ACTIU · accompagnement IASA', 'Du projet architectural au mobilier qui donne vie à vos espaces', "ACTIU conçoit et fabrique le mobilier. IASA le distribue au Cameroun et suit votre projet, du relevé des locaux à l'installation.")}
   <div class="svgrid">
-   <article class="svc1 rv"><h3>Plan architectural et design d'espace</h3><p>Pour savoir ce qui tient dans vos locaux avant de commander. Vous validez un plan coté et une maquette 3D.</p><ul><li>Relevé de vos locaux</li><li>Implantation et circulation</li><li>Matières et coloris</li></ul><a class="btn ghost" href="#demande" data-svc="Plan architectural et design d'espace">Demander un plan</a></article>
-   <article class="svc1 rv" style="--d:1"><h3>Aménagement sur mesure des espaces</h3><p>Le projet complet : plan, mobilier et pose. Les tables de conseil, les bureaux de direction et les comptoirs peuvent être fabriqués à vos dimensions.</p><ul><li>Auditoriums, salles de conseil, accueil</li><li>Fabrication à vos dimensions chez Ofifran</li><li>Import, dédouanement et montage</li></ul><a class="btn" href="#demande" data-svc="Aménagement sur mesure des espaces">Demander une étude</a></article>
-   <article class="svc1 rv" style="--d:2"><h3>Vente de mobilier ACTIU certifié UE</h3><p>Vous connaissez vos besoins ? Choisissez dans les 57 collections. ACTIU publie ses certificats selon les normes européennes, modèle par modèle.</p><ul><li>Bureaux et sièges de travail</li><li>Cabines insonorisées et cloisons</li><li>Accueil, attente et rangement</li></ul><a class="btn ghost" href="/actiu/#collections" data-svc="Vente de mobilier">Voir le catalogue</a></article>
+   ${SERVICES.map(service).join('\n   ')}
   </div>
-  <ol class="etapes" id="etapes" aria-label="Déroulé d'un projet en trois étapes">
-   ${ETAPES.map(([t, d, l], i) => `<li class="rv" style="--d:${i}"><span class="no" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></li>`).join('\n   ')}
+  <ol class="steps" id="etapes" aria-label="Déroulé d'un projet en trois étapes">
+   ${ETAPES.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('\n   ')}
   </ol>
 </div></section>
 
-${bloc('univers')}
-
-<section class="sec bois" id="ofifran" aria-label="Ofifran, l'offre complémentaire"><div class="wrap">
-  <div class="svhd"><div><img class="lg" src="${logoOfifran}" alt="Ofifran" width="150" height="42"><h2 class="sh">Ce qu'on ne trouve pas chez ACTIU</h2></div><p class="svlead">Ofifran fabrique à Valence, en Espagne, depuis 1990. Nous n'avons gardé que ses collections sans équivalent chez ACTIU : bois, cuir, marqueterie et pièces sur mesure.</p></div>
-  <div class="tm"><a class="tmi" href="/ofifran/tailor-made/"><img loading="lazy" src="${photo('tailor-made')[0].g}" alt="Table de conseil sur mesure Ofifran"></a><div><h3>Une table de conseil à la taille de votre salle</h3><p>${esc(parSlug('tailor-made').texte)}</p><ul class="pts">${parSlug('tailor-made').points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul><a class="btn" href="/ofifran/tailor-made/">Voir les formes possibles ${FLECHE}</a></div></div>
-  <div class="cgrid">${['tola', 'artmoble', 'channel', 'niu'].map((s, i) => carteOfi(parSlug(s), ctx, i)).join('')}</div>
-  <p class="suite"><a class="more" href="/ofifran/">Voir les 20 collections Ofifran</a></p>
-</div></section>
-
-${ergonomie}
 ${bloc('secteurs')}
-
-<section class="simt night" aria-label="Simulateur d'aménagement"><div class="wrap"><div><h2>Combien de postes, de salles et de cabines pour votre effectif ?</h2><p>Indiquez votre secteur et le nombre de personnes. Le simulateur dessine un étage type, liste le mobilier et l'ajoute à votre demande.</p><a class="btn lt" href="/simulateur/">Ouvrir le simulateur ${FLECHE}</a></div></div></section>
-
-${bloc('demande')}`;
-}
-
-export function actiu() {
-  return `<section class="ph1"><img class="bg" src="/img/s7.webp" alt="Lounge meublé en ACTIU"><div class="wrap"><img class="lg" src="/img/logos/actiu-blanc.svg" alt="ACTIU" width="218" height="40"><h1>Le mobilier de tout un étage</h1><p>57 collections fabriquées à Castalla, en Espagne, du poste de travail à la cabine insonorisée. IASA en est le distributeur officiel au Cameroun.</p></div></section>
-<div style="height:clamp(56px,7vw,104px)"></div>
+${bloc('univers')}
 ${bloc('catalogue')}
 <div class="mq" aria-hidden="true"><div class="tr" id="mqtr"></div></div>
-${ergonomie}
+
+<section class="sec ofi" id="ofifran" aria-label="Ofifran, l'offre complémentaire"><div class="wrap">
+  <div class="svhd"><div><p class="lbl">Offre complémentaire</p><h2 class="sh">Ofifran, pour la direction et le sur mesure</h2></div><p class="svlead">Ofifran conçoit et fabrique à Valence, en Espagne. IASA distribue au Cameroun les 20 collections qui complètent ACTIU : bureaux en bois, tables de conseil sur mesure, fauteuils en cuir et salons.</p></div>
+  <div class="tm"><a class="tmi" href="/ofifran/tailor-made/"><img loading="lazy" src="${photo('tailor-made')[0].g}" alt="Table de conseil sur mesure Ofifran"></a><div><img class="lg" src="${logoOfifran}" alt="Ofifran" width="150" height="42"><h3>Une table de conseil à la taille de votre salle</h3><p>${esc(mesure.texte)}</p><ul class="pts">${mesure.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul><a class="btn" href="/ofifran/tailor-made/">Voir les formes possibles ${FLECHE}</a></div></div>
+  <div class="cgrid">${['tola', 'artmoble', 'channel', 'niu'].map((s, i) => carteOfi(parSlug(s), ctx, i)).join('')}</div>
+  <div class="cmore"><a class="btn ghost" href="/ofifran/">Voir les 20 collections Ofifran</a></div>
+</div></section>
+
 ${bloc('materiaux')}
+${ergonomie}
 ${bloc('cabines')}
+<div class="quiet night" style="padding-bottom:0"><div class="wrap"><h2 id="qline">Cent vingt personnes, ministères et administrations. <span>À quoi ressemblent vos espaces ?</span></h2></div></div>
+${bloc('simulateur')}
 ${bloc('look')}
 ${bloc('fabricant')}
-${appel('Un projet avec ACTIU ?', 'Ajoutez les modèles qui vous intéressent, puis envoyez votre sélection. IASA chiffre, livre et installe.')}
+${bloc('demande')}
 ${bloc('fiche')}`;
 }
 
@@ -87,7 +96,7 @@ const appel = (t, p, lien = '/#demande') => `<section class="appel night"><div c
 
 export function ofifran(ctx) {
   const { ofi, photo, logoOfifran } = ctx;
-  return `<section class="ph1 bois1"><img class="bg" src="${photo('freeport')[0].g}" alt="Salle de réunion Freeport d'Ofifran"><div class="wrap"><img class="lg inv" src="${logoOfifran}" alt="Ofifran" width="190" height="53"><h1>Bois, cuir et pièces sur mesure</h1><p>Ofifran fabrique du mobilier de direction à Valence, en Espagne, depuis 1990. Ces 20 collections complètent ACTIU sans le doubler.</p></div></section>
+  return `<section class="ph1"><img class="bg" src="${photo('freeport')[0].g}" alt="Salle de réunion Freeport d'Ofifran"><div class="wrap"><img class="lg inv" src="${logoOfifran}" alt="Ofifran" width="190" height="53"><h1>Bois, cuir et pièces sur mesure</h1><p>Ofifran fabrique du mobilier de direction à Valence, en Espagne, depuis 1990. Ces 20 collections complètent ACTIU sans le doubler. IASA les distribue au Cameroun.</p></div></section>
 <section class="sec"><div class="wrap">
  ${tete("Pourquoi deux marques", "ACTIU équipe l'étage, Ofifran la direction", "Ofifran fabrique aussi des postes de travail et des chaises polyvalentes. Nous ne les présentons pas : ACTIU couvre déjà ce besoin.")}
  <table class="cmp"><thead><tr><th scope="col">Votre besoin</th><th scope="col">ACTIU</th><th scope="col">Ofifran</th></tr></thead><tbody>
@@ -105,7 +114,7 @@ ${ofi.familles.map((f) => {
     if (f.cle === 'sur-mesure') {
       const c = L[0];
       const P = photo(c.slug);
-      return `<section class="fam bois" id="${f.cle}"><div class="wrap"><div class="svhd"><h2 class="sh">${esc(f.nom)}</h2><p class="svlead">${esc(f.phrase)}</p></div>
+      return `<section class="fam" id="${f.cle}"><div class="wrap"><div class="svhd"><h2 class="sh">${esc(f.nom)}</h2><p class="svlead">${esc(f.phrase)}</p></div>
  <div class="tm"><a class="tmi" href="/ofifran/${c.slug}/"><img loading="lazy" src="${P[1].g}" alt="Salle de conseil avec table sur mesure Ofifran"></a><div><p class="mt">${esc(c.texte)}</p><ul class="pts">${c.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul><a class="btn" href="/?ofifran=${c.slug}#demande">Demander une étude ${FLECHE}</a></div></div>
  <div class="formes">${[['En U ou en V', 2], ['Fer à cheval', 3], ['En O', 4], ['Tonneau', 5], ['Rectangle', 6]].map(([t, i]) => `<figure><img loading="lazy" src="${P[i].s}" alt="Table de conseil, forme : ${t.toLowerCase()}"><figcaption>${t}</figcaption></figure>`).join('')}</div></div></section>`;
     }
@@ -127,9 +136,6 @@ ${ofi.familles.map((f) => {
 </div></section>
 ${appel('Une salle du conseil, un cabinet, un hall ?', 'Donnez-nous les dimensions de la pièce. IASA étudie la solution avec le fabricant et vous remet un devis livré et posé.')}`;
 }
-
-export const simulateur = () => `<div class="night simh"><div class="wrap"><h1 id="qline">Cent vingt personnes, ministères et administrations. <span>À quoi ressemblent vos espaces ?</span></h1></div></div>
-${bloc('simulateur')}`;
 
 export function ficheOfifran(c, ctx) {
   const { ofi, photo } = ctx;
@@ -165,7 +171,7 @@ export function ficheOfifran(c, ctx) {
 
 const simple = (t, corps) => `<section class="sec simple"><div class="wrap"><h1>${t}</h1>${corps}</div></section>`;
 export const merci = () => simple('Votre demande est partie', `<p>Un conseiller IASA vous recontacte pour préciser le projet. Si c'est urgent, appelez le <a href="tel:+237699946913">+237 699 946 913</a>.</p><p><a class="btn" href="/">Retour à l'accueil</a></p>`);
-export const introuvable = () => simple("Cette page n'existe pas", '<p>Le lien est peut-être ancien. Le mobilier est rangé par marque.</p><p class="liens"><a class="btn" href="/actiu/">Collections ACTIU</a><a class="btn ghost" href="/ofifran/">Collections Ofifran</a></p>');
+export const introuvable = () => simple("Cette page n'existe pas", '<p>Le lien est peut-être ancien. Le mobilier est rangé par marque.</p><p class="liens"><a class="btn" href="/#collections">Collections ACTIU</a><a class="btn ghost" href="/ofifran/">Collections Ofifran</a></p>');
 export const confidentialite = () => simple('Vos données', `<p>Le formulaire de demande enregistre ce que vous y écrivez : votre organisation, votre projet, vos coordonnées et, si vous en joignez un, votre fichier.</p>
 <p>Ces informations servent à vous recontacter au sujet de ce projet. Elles sont envoyées à IASA Cameroun SA, à l'adresse ${MAIL}, et conservées par Netlify, qui héberge ce site et traite le formulaire.</p>
 <p>Votre sélection de modèles reste dans votre navigateur tant que vous n'envoyez pas de demande. Ce site n'utilise ni publicité ni outil de mesure d'audience.</p>

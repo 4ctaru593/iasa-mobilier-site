@@ -7,46 +7,41 @@ export const MAIL = 'contact@iasa-cameroun.com';
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const FLECHE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
-const NAV = [['/actiu/', 'ACTIU'], ['/ofifran/', 'Ofifran'], ['/#services', 'Services'], ['/#secteurs', 'Secteurs'], ['/simulateur/', 'Simulateur']];
+const MEGA = bloc('mega');
+const NAV = [['/ofifran/', 'Ofifran'], ['/#services', 'Services'], ['/#materiaux', 'Matériaux'], ['/#secteurs', 'Secteurs'], ['/#simulateur', 'Simulateur']];
 
-const nav = (page) => NAV.map(([h, t]) => {
-  // Sur l'accueil, les ancres restent dans la page pour que la barre suive le défilement.
-  const lien = page.chemin === '/' ? h.replace('/#', '#') : h;
-  return `<a href="${lien}"${h === page.rubrique ? ' aria-current="page"' : ''}>${t}</a>`;
-}).join('');
+// Sur l'accueil, les ancres restent dans la page pour que la barre suive le défilement.
+const lien = (page, h) => (page.chemin === '/' ? h.replace('/#', '#') : h);
+const nav = (page) => NAV.map(([h, t]) => `<a href="${lien(page, h)}"${h === page.rubrique ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
 export function entete(page) {
+  // Les fiches n'embarquent pas le catalogue : « Collections » y est un simple lien.
+  const collections = page.fiche
+    ? `<a href="/#collections"${page.rubrique === '/#collections' ? ' aria-current="page"' : ''}>Collections</a>`
+    : '<button class="nv-col" id="nvc" type="button" aria-expanded="false" aria-controls="mega">Collections <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>';
+  const menu = [['/#services', 'Nos services', 'Plan + équipement'], ['/#collections', 'Toutes les collections', '57 collections'], ['/ofifran/', 'Ofifran', '20 collections'], ['/#materiaux', 'Matériaux et finitions'], ['/#cabines', 'Cabines insonorisées', 'Qyos'], ['/#secteurs', 'Votre secteur', '8 secteurs'], ['/#simulateur', "Simulateur d'aménagement", 'Plan et 3D'], ['/#inspirations', 'Inspirations', '305 photos'], ['/#fabricant', 'Le fabricant ACTIU'], ['/#demande', 'Demander une étude']];
   return `<div class="prog" id="prog" aria-hidden="true"></div>
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="bar${page.chemin === '/' ? '' : ' on'}" id="bar"><div class="wrap">
   <a class="logo" href="/" aria-label="IASA, accueil">${LOGO}<small>Distributeur officiel<br>ACTIU au Cameroun</small></a>
-  <nav aria-label="Navigation principale">${nav(page)}</nav>
+  <nav aria-label="Navigation principale">${collections}${nav(page)}</nav>
   <button class="idx-b" id="idxb" aria-expanded="false" aria-controls="index"><i><b></b><b></b></i>Menu</button>
-  <a class="btn cta-d" href="/#demande">Demander une étude <span class="cnt" data-count hidden>0</span></a>
+  <a class="btn cta-d" href="${lien(page, '/#demande')}"><span class="lg-t">Demander une étude</span><span class="ct-t">Devis</span> <span class="cnt" data-count hidden>0</span></a>
 </div></header>
 <div class="index" id="index" role="dialog" aria-modal="true" aria-label="Menu" hidden>
  <div class="top"><span class="logo">${LOGO}</span><button class="x" id="idxx" aria-label="Fermer le menu">×</button></div>
- <div class="body"><div><h4>Le mobilier</h4><ul class="ilist">
-   <li><a href="/actiu/">ACTIU<small>57 collections</small></a></li>
-   <li><a href="/actiu/#materiaux">Matériaux et finitions</a></li>
-   <li><a href="/actiu/#cabines">Cabines insonorisées</a></li>
-   <li><a href="/ofifran/">Ofifran<small>20 collections, sur mesure</small></a></li>
-  </ul></div><div><h4>Votre projet</h4><ul class="ilist">
-   <li><a href="/#services">Nos services</a></li>
-   <li><a href="/#etapes">Les trois étapes</a></li>
-   <li><a href="/#secteurs">Votre secteur</a></li>
-   <li><a href="/simulateur/">Simulateur</a></li>
-   <li><a href="/#demande">Demander une étude</a></li>
+ <div class="body"><div><h4>Le site</h4><ul class="ilist">
+${menu.map(([h, t, s]) => `   <li><a href="${lien(page, h)}">${t}${s ? `<small>${s}</small>` : ''}</a></li>`).join('\n')}
   </ul></div></div>
-</div>`;
+</div>${page.fiche ? '' : `\n${MEGA}`}`;
 }
 
 export function pied(logoOfifran) {
   return `<footer><div class="wrap">
   <div class="fg">
-   <div>${LOGO}<p>Mobilier professionnel et aménagement intérieur au Cameroun.</p>
-    <div class="flog"><a href="/actiu/"><img src="/img/logos/actiu-blanc.svg" alt="ACTIU" width="98" height="18"></a><a href="/ofifran/"><img class="inv" src="${logoOfifran}" alt="Ofifran" width="92" height="25"></a></div></div>
-   <div><h4>Mobilier</h4><a href="/actiu/">Collections ACTIU</a><a href="/ofifran/">Collections Ofifran</a><a href="/actiu/#materiaux">Matériaux</a><a href="/actiu/#cabines">Cabines insonorisées</a><a href="/simulateur/">Simulateur</a></div>
+   <div>${LOGO}<p>ACTIU et Ofifran conçoivent et fabriquent leur mobilier en Espagne. IASA CAMEROUN SA les distribue au Cameroun.</p>
+    <div class="flog"><a href="/#collections"><img src="/img/logos/actiu-blanc.svg" alt="ACTIU" width="98" height="18"></a><a href="/ofifran/"><img class="inv" src="${logoOfifran}" alt="Ofifran" width="92" height="25"></a></div></div>
+   <div><h4>IASA</h4><a href="/#services">Services</a><a href="/#collections">Collections ACTIU</a><a href="/ofifran/">Collections Ofifran</a><a href="/#materiaux">Matériaux</a><a href="/#cabines">Cabines insonorisées</a><a href="/#secteurs">Secteurs</a><a href="/#simulateur">Simulateur</a></div>
    <div><h4>Contact</h4><a href="tel:+237699946913">+237 699 946 913</a><a href="tel:+237699964700">+237 699 964 700</a><a href="mailto:${MAIL}">${MAIL}</a><a href="/#demande">Demander une étude</a><a href="/confidentialite/">Vos données</a></div>
   </div>
   <div class="fb"><span>© 2026 IASA Cameroun SA, 273, rue Prince de Galles, Akwa, BP 682 Douala. ACTIU® est une marque d'ACTIU Berbegal y Formas, S.A. Ofifran est une marque de son propriétaire. Photos produits : ACTIU et Ofifran. Photos d'illustration : Ninthgrid, via Unsplash.</span><a href="https://novatique.online" target="_blank" rel="noopener">Site réalisé par Novatique</a></div>

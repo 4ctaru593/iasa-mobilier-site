@@ -8,7 +8,7 @@ import * as P from './pages.mjs';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 const DIST = path.join(RACINE, 'dist');
-const SITE = process.env.URL || 'https://iasa-mobilier.netlify.app';
+const SITE = process.env.URL || 'https://iasa-cameroun.netlify.app';
 
 await rm(DIST, { recursive: true, force: true });
 await cp(path.join(RACINE, 'statique'), DIST, { recursive: true });
@@ -41,22 +41,20 @@ ${scripts}
 `);
 
 const LD = `<script type="application/ld+json">${JSON.stringify({
-  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'IASA Cameroun SA', description: 'Mobilier professionnel ACTIU et Ofifran, plan et aménagement intérieur.',
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'IASA Cameroun SA', description: 'Distributeur au Cameroun du mobilier conçu et fabriqué par ACTIU et Ofifran.',
   address: { '@type': 'PostalAddress', streetAddress: '273, rue Prince de Galles, Akwa', addressLocality: 'Douala', postOfficeBoxNumber: '682', addressCountry: 'CM' },
   telephone: '+237699946913', email: 'contact@iasa-cameroun.com', areaServed: 'CM', brand: [{ '@type': 'Brand', name: 'ACTIU' }, { '@type': 'Brand', name: 'Ofifran' }],
 })}</script>`;
 
-await page({ chemin: '/', titre: 'IASA | Mobilier professionnel sur mesure au Cameroun', description: "Mobilier professionnel ACTIU et Ofifran pour vos projets d'architecture intérieure au Cameroun, de la conception à la livraison.", plus: LD }, P.accueil(ctx));
-await page({ chemin: '/actiu/', rubrique: '/actiu/', titre: 'Mobilier ACTIU au Cameroun, 57 collections | IASA', description: 'Bureaux, sièges, cabines insonorisées, accueil et rangement ACTIU, distribués au Cameroun par IASA.', image: '/img/s7.webp' }, P.actiu(ctx));
+await page({ chemin: '/', titre: 'Mobilier professionnel ACTIU au Cameroun | IASA', description: "ACTIU conçoit et fabrique du mobilier professionnel en Espagne. IASA le distribue au Cameroun, de l'étude du projet à l'installation.", plus: LD }, P.accueil(ctx), TROIS + SCRIPTS);
 await page({ chemin: '/ofifran/', rubrique: '/ofifran/', titre: 'Mobilier de direction Ofifran au Cameroun | IASA', description: 'Tables de conseil sur mesure, bureaux en bois, fauteuils en cuir et salons Ofifran, proposés au Cameroun par IASA.', image: ctx.photo('tola')[0].g }, P.ofifran(ctx));
-await page({ chemin: '/simulateur/', rubrique: '/simulateur/', classe: 'psim', titre: "Simulateur d'aménagement de bureaux | IASA", description: 'Calculez les postes, les salles et les cabines pour votre effectif, puis visitez un étage type en 3D.' }, P.simulateur(), TROIS + SCRIPTS);
 await page({ chemin: '/merci/', titre: 'Demande envoyée | IASA', description: 'Votre demande est partie.' }, P.merci());
 await page({ chemin: '/confidentialite/', titre: 'Vos données | IASA', description: 'Ce que le formulaire enregistre et à quoi cela sert.' }, P.confidentialite());
 await page({ chemin: '/404.html', titre: 'Page introuvable | IASA', description: "Cette page n'existe pas." }, P.introuvable());
 
 // Fiches produit : même gabarit pour ACTIU et Ofifran
 const fiche = (m, corps, donnees) => ecrire(m.chemin, `${tete({ ...m, css: 'fiche' }, SITE)}<body>
-${entete(m).replace(/<div class="prog"[^\n]*\n/, '')}
+${entete({ ...m, fiche: true }).replace(/<div class="prog"[^\n]*\n/, '')}
 <main id="contenu">
 ${corps}
 </main>
@@ -81,9 +79,9 @@ for (const f of fiches) {
   const fin = t.indexOf('\n');
   const m = JSON.parse(t.slice(4, fin - 3));
   const slug = f.slice(0, -5);
-  await fiche({ chemin: `/collections/${slug}/`, rubrique: '/actiu/', titre: `${m.nom}, ${m.famille.toLowerCase()} ACTIU | IASA`, description: m.description, image: `/img/c/${m.photos[0]}.webp` },
+  await fiche({ chemin: `/collections/${slug}/`, rubrique: '/#collections', titre: `${m.nom}, ${m.famille.toLowerCase()} ACTIU | IASA`, description: m.description, image: `/img/c/${m.photos[0]}.webp` },
     t.slice(fin + 1), { nom: m.nom, titre: m.nom, marque: 'ACTIU', photos: m.photos.map((p) => `/img/c/${p}.webp`) });
 }
 
-console.log(`${7 + ofi.collections.length + fiches.length} pages construites.`);
+console.log(`${5 + ofi.collections.length + fiches.length} pages construites.`);
 if (manquantes.length) console.warn(`Photos Ofifran non récupérées : ${manquantes.join(', ')}`);

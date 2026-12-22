@@ -7,7 +7,7 @@
     <h3>Ma sélection <span class="cnt" data-count>0</span></h3>
     <p class="hint">Les modèles ajoutés depuis le site apparaissent ici.</p>
     <ul class="sel" id="sel"></ul>
-    <p class="none" id="none">Aucun modèle pour l'instant. Ajoutez des modèles ACTIU ou Ofifran depuis leurs pages, ou décrivez simplement votre projet.</p>
+    <p class="none" id="none">Aucun modèle pour l'instant. Ajoutez des modèles pendant la visite, utilisez la maquette 3D, ou décrivez simplement votre projet.</p>
    </aside></div>
    <div>
     <form class="f2" id="form" name="demande-etude" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
@@ -24,6 +24,13 @@
 
      <fieldset class="fstep on" data-step="0">
       <legend>Votre organisation</legend>
+      <div class="fr"><span>Vous êtes</span>
+       <div class="pills multi" role="radiogroup" aria-label="Votre profil">
+        <label><input type="radio" name="profil" value="Entreprise" data-k="entreprise" checked><span>Une entreprise</span></label>
+        <label><input type="radio" name="profil" value="Institution publique" data-k="institution"><span>Une institution publique</span></label>
+        <label><input type="radio" name="profil" value="Architecte d'intérieur" data-k="architecte"><span>Un architecte d'intérieur</span></label>
+       </div>
+      </div>
       <label class="fr"><span>Société ou institution <i>*</i></span><input name="societe" autocomplete="organization" required placeholder="ex. Hôtel du Littoral, Ministère de…"></label>
       <div class="fr"><span>Secteur d'activité <i>*</i></span>
        <div class="pills" id="fsec" role="radiogroup" aria-label="Secteur d'activité"></div>
@@ -73,7 +80,7 @@
       </div>
       <label class="fr"><span>Budget indicatif</span><select name="budget"><option>Pas encore défini</option><option>Moins de 10 millions FCFA</option><option>10 à 50 millions FCFA</option><option>50 à 150 millions FCFA</option><option>Plus de 150 millions FCFA</option></select></label>
       <label class="fr"><span>Votre projet en quelques mots</span><textarea name="msg" placeholder="Étages, contraintes, coloris souhaités, références vues sur le site…"></textarea></label>
-      <label class="fr ffile"><span>Joindre un plan ou un cahier des charges <small>PDF ou image, 8 Mo maximum</small></span><input type="file" name="plan" accept=".pdf,image/*"></label>
+      <label class="fr ffile"><span>Joindre un plan, un cahier des charges ou un DAO <small>PDF ou image, 8 Mo maximum</small></span><input type="file" name="plan" accept=".pdf,image/*"></label>
       <div class="fnav"><button class="btn ghost" type="button" data-prev>Retour</button><button class="btn" type="button" data-next>Continuer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
      </fieldset>
 
@@ -114,7 +121,7 @@
   </div>
   <div class="rfp">
    <a href="#demande" data-svc="Aménagement sur mesure des espaces"><b>Un projet d'aménagement</b><span>Nouveaux locaux, nouvel étage, renouvellement : relevé, plan et chiffrage.</span><em>Demander une étude</em></a>
-   <a href="mailto:contact@iasa-cameroun.com?subject=Appel%20d'offres%20mobilier"><b>Un appel d'offres</b><span>Envoyez votre DAO : la réponse comprend fiches techniques, certificats du fabricant et délais.</span><em>Transmettre un DAO</em></a>
+   <a href="#demande" data-profil="institution"><b>Un appel d'offres</b><span>Joignez votre DAO au formulaire : IASA répond avec les fiches techniques et les certificats du fabricant.</span><em>Transmettre un DAO</em></a>
    <a href="mailto:contact@iasa-cameroun.com?subject=Rendez-vous%20mat%C3%A9riaux%20et%20finitions"><b>Voir les matériaux</b><span>Tissus, plateaux et coloris se choisissent avec un conseiller, sur rendez-vous à Akwa.</span><em>Prendre rendez-vous</em></a>
   </div>
  </div>

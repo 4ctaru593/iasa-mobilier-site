@@ -217,12 +217,14 @@ $('#ssec').innerHTML=SECS.map(s=>`<option value="${s.k}">${esc(s.n)}</option>`).
 $('#ssec').addEventListener('change',e=>{ssec=e.target.value;boothU=null;sim(true)});
 $('.stp2').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const d=+b.dataset.d;if(b.dataset.st==='booth'){boothU=Math.max(0,Math.min(40,(boothU==null?simData.booths:boothU)+d))}else{aud=Math.max(0,Math.min(1000,aud+d*10))}sim(false)});
 [['#sfp',v=>finP=v],['#sfa',v=>finA=v]].forEach(([id,f])=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;f(b.dataset.v);$$(id+' button').forEach(x=>x.setAttribute('aria-checked',x===b));sim(false)}));
-function setSector(k,go){if(!has('#simulateur')){if(go)location.href='/simulateur/?secteur='+k;return}if(!SECM[k]&&!SECS.find(s=>s.k===k))return;ssec=k;boothU=null;$('#ssec').value=k;sim(true);if(go)$('#simulateur').scrollIntoView({behavior:RM?'auto':'smooth'})}
+function setSector(k,go){if(!has('#simulateur')){if(go)location.href='/?secteur='+k+'#simulateur';return}if(!SECM[k]&&!SECS.find(s=>s.k===k))return;ssec=k;boothU=null;$('#ssec').value=k;sim(true);if(go)$('#simulateur').scrollIntoView({behavior:RM?'auto':'smooth'})}
 $('#simadd').addEventListener('click',()=>{const d=simData,agg=new Map();simLines.forEach(([k,q,s])=>{const n=CBY[s]?CBY[s].n:s;agg.set(n,(agg.get(n)||0)+q)});
  agg.forEach((q,n)=>{sel.set(n,q);mark(n)});sheet();
  const txt=`${secN(d.ssec)} · ${d.e} personnes (${MODES[d.mode].n.toLowerCase()}) · ${simLines.map(([k,q])=>k.toLowerCase()+' : '+q).join(', ')} · finitions ${finP.toLowerCase()} / ${finA.toLowerCase()}`;
- try{localStorage.setItem('iasa-sim',JSON.stringify({txt,e:d.e,m2:d.postes*11+d.aud,sec:d.ssec}))}catch(e){}
- location.href='/?programme=1#demande'});
+ const f=$('#form');$('#fsim').value=txt;f.effectif.value=d.e;f.surface.value=d.postes*11+d.aud;setFormSector(d.ssec);
+ if(!f.msg.value.trim()||f.msg.dataset.auto){f.msg.value=`Programme issu du simulateur : ${txt}.`;f.msg.dataset.auto=1}
+ const b=$('#simadd');b.innerHTML='Programme ajouté ✓';setTimeout(()=>b.innerHTML='Envoyer ce programme dans ma demande '+ARW,2400);
+ $('#demande').scrollIntoView({behavior:RM?'auto':'smooth'})});
 
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function spell(n){const u=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize'],t={2:'vingt',3:'trente',4:'quarante',5:'cinquante',6:'soixante'};
@@ -349,7 +351,7 @@ const V=!has('#visite')?{draw(){},ok:false}:(()=>{const cv=$('#gl');let gl=null;
  addEventListener('resize',()=>{size();draw(last)});size();draw(0);
  return{draw,ok:true}})();
 let capOn=-1;
-function visitFx(){if(!has('#visite'))return;const n=SCN.length,p=pOf(visit),s=Math.min(n-1+.6,p*(n-.4)),i=Math.min(n-1,Math.floor(s)),u=s-i;
+function visitFx(){if(!has('#visite'))return;const n=SCN.length,p=visit.classList.contains('go')?pOf(visit):0,s=Math.min(n-1+.6,p*(n-.4)),i=Math.min(n-1,Math.floor(s)),u=s-i;
  V.draw(Math.min(s,n-1+.6-1e-4));
  const ho=1-clamp(s/.35);visit.style.setProperty('--ho',ho.toFixed(3));visit.style.setProperty('--hpe',ho>.2?'auto':'none');visit.style.setProperty('--vp',(p).toFixed(4));
  const c=(i>0&&u>.06&&(u<.74||i===n-1))?i:-1;if(c!==capOn){capOn=c;$$('.vcap').forEach(el=>el.classList.toggle('on',+el.dataset.cap===c))}
@@ -417,7 +419,7 @@ $('#ugrid').innerHTML=UORD.map(c=>`<button class="ut clip" type="button" data-ca
 $$('#ugrid .ut').forEach(el=>io.observe(el));
 
 /* catalogue */
-let ccat='all',cq='',csort=0,clim=16;
+const CLIM=matchMedia('(max-width:640px)').matches?8:16;let ccat='all',cq='',csort=0,clim=CLIM;
 $('#chips').innerHTML=[['all','Tout',CO.length],...UORD.map(c=>[c,CATS[c],CN[c]])].map(([k,v,n])=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${k===ccat}">${esc(v)}<small>${n}</small></button>`).join('');
 function clist(){const q=norm(cq);let L=CO.filter(o=>(ccat==='all'||o.c===ccat)&&(!q||norm(o.n+' '+o.ds+' '+CATS[o.c]+' '+o.tx).includes(q)));
  if(csort==1)L=[...L].sort((a,b)=>a.n.localeCompare(b.n,'fr'));if(csort==2)L=[...L].sort((a,b)=>b.im.length-a.im.length);return L}
@@ -427,10 +429,10 @@ function cgrid(){const L=clist(),S=L.slice(0,clim);
  $('#ccount').textContent=`${L.length} collection${L.length>1?'s':''}`;$('#cphotos').textContent=`${fmt(L.reduce((a,o)=>a+o.im.length,0))} photos`;
  const m=$('#cmore');m.parentNode.style.display=L.length>clim?'':'none';m.textContent=`Afficher ${Math.min(16,L.length-clim)} collections de plus`;
  $$('#cgrid .rv').forEach(el=>io.observe(el))}
-function setCat(c,go){if(!has('#cgrid')){location.href='/actiu/?univers='+c+'#collections';return}ccat=c;clim=16;$$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));cgrid();if(go)$('#collections').scrollIntoView({behavior:RM?'auto':'smooth'})}
+function setCat(c,go){if(!has('#cgrid')){location.href='/?univers='+c+'#collections';return}ccat=c;clim=CLIM;$$('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===c));cgrid();if(go)$('#collections').scrollIntoView({behavior:RM?'auto':'smooth'})}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b)setCat(b.dataset.cat)});
 $('#ugrid').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b)setCat(b.dataset.cat,true)});
-$('#cq').addEventListener('input',e=>{cq=e.target.value;clim=16;cgrid()});
+$('#cq').addEventListener('input',e=>{cq=e.target.value;clim=CLIM;cgrid()});
 $('#csort').addEventListener('change',e=>{csort=+e.target.value;cgrid()});
 $('#cmore').addEventListener('click',()=>{clim+=16;cgrid()});
 const openFrom=e=>{if(e.target.closest('[data-add]'))return;const c=e.target.closest('[data-col]');if(c)qOpen(c.dataset.col,+(c.dataset.ix||0))};
@@ -438,6 +440,26 @@ cgrid();
 
 /* bandeau */
 const mqH=CO.map(o=>`<span>${esc(o.n.split(/[,(]/)[0])}<i>●</i></span>`).join('');$('#mqtr').innerHTML=mqH+mqH;
+
+/* méga-menu */
+if(has('#mega')){
+const mega=$('#mega'),nvc=$('#nvc');let mTO=0,mcur='';
+$('#mlist').innerHTML=UORD.map(c=>`<li><button type="button" data-mcat="${c}">${esc(CATS[c])}<small>${CN[c]} collections</small></button></li>`).join('');
+$('#mprev').insertAdjacentHTML('afterbegin',UORD.map(c=>`<img src="${CI}sec-${c}-s.webp" alt="" data-m="${c}" loading="lazy">`).join(''));
+function mShow(c){if(c===mcur)return;mcur=c;$$('#mprev>img').forEach(i=>i.classList.toggle('on',i.dataset.m===c));$$('#mlist button').forEach(b=>b.classList.toggle('on',b.dataset.mcat===c));
+ const cuts=CO.filter(o=>o.c===c&&o.cut).slice(0,5);$('#mcuts').innerHTML=cuts.map(o=>`<img src="${CI}${o.cut}.webp" alt="${esc(o.n)}" loading="lazy">`).join('')+`<span>${CPH[c]} photos →</span>`}
+function mOpen(o){clearTimeout(mTO);mega.classList.toggle('on',o);nvc.setAttribute('aria-expanded',o);if(o&&!mcur)mShow('desks')}
+/* le survol ouvre le menu juste avant le clic : ce clic-là ne doit pas le refermer */
+let mAt=0;nvc.addEventListener('click',()=>mOpen(!mega.classList.contains('on')||performance.now()-mAt<500));
+nvc.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches&&!mega.classList.contains('on')){mAt=performance.now();mOpen(true)}});
+mega.addEventListener('mouseleave',()=>{mTO=setTimeout(()=>mOpen(false),220)});
+mega.addEventListener('mouseenter',()=>clearTimeout(mTO));
+$('#mlist').addEventListener('mouseover',e=>{const b=e.target.closest('[data-mcat]');if(b)mShow(b.dataset.mcat)});
+$('#mlist').addEventListener('focusin',e=>{const b=e.target.closest('[data-mcat]');if(b)mShow(b.dataset.mcat)});
+$('#mlist').addEventListener('click',e=>{const b=e.target.closest('[data-mcat]');if(b){mOpen(false);setCat(b.dataset.mcat,true)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mega.classList.contains('on')){mOpen(false);nvc.focus()}});
+addEventListener('scroll',()=>{if(mega.classList.contains('on')&&!mega.matches(':hover'))mOpen(false)},{passive:true});
+}
 
 /* lookbook : toutes les photos, par collection */
 const LB=[];{const mx=Math.max(...CO.map(o=>o.im.length));for(let r=1;r<mx;r++)CO.forEach(o=>{if(o.im[r])LB.push([o,r])});CO.forEach(o=>LB.push([o,0]))}
@@ -511,6 +533,11 @@ $('#spanel').addEventListener('click',e=>{const b=e.target.closest('[data-simsec
 secShow(0);
 
 /* services : pré-remplissage */
+/* entrées par profil : le formulaire s'ouvre déjà réglé */
+const PROFILS={entreprise:{},institution:{type:"Appel d'offres",sec:'admin'},architecte:{service:'Vente de mobilier'}};
+function setProfil(k){const p=PROFILS[k];if(!p)return;form.querySelector(`[name=profil][data-k="${k}"]`).checked=true;
+ if(p.type)form.type.value=p.type;if(p.sec&&!form.secteur.value)setFormSector(p.sec);if(p.service)form.querySelector(`[name=service][value="${p.service}"]`).checked=true}
+$$('[data-profil]').forEach(b=>b.addEventListener('click',()=>setProfil(b.dataset.profil)));
 $$('[data-svc]').forEach(b=>b.addEventListener('click',()=>{const r=$(`#fsvc input[value="${b.dataset.svc}"]`);if(r)r.checked=true}));
 
 /* sélection partagée avec les pages produit (localStorage) */
@@ -538,7 +565,7 @@ form.addEventListener('change',e=>{if(e.target.name!=='contact')return;const on=
 function data(){const d=Object.fromEntries(new FormData(form));d.espaces=new FormData(form).getAll('espaces');return d}
 function selLines(){return[...sel].map(([n,q])=>`• ${n} (${BY[n].s}) × ${q}`)}
 function recap(){const d=data(),L=selLines();$('#frec').innerHTML=`<p class="lb" style="margin-bottom:10px">Récapitulatif</p><dl><div><dt>Organisation</dt><dd>${esc(d.societe||'—')} · ${esc(d.secteur||'—')} · ${esc(d.ville)}</dd></div><div><dt>Besoin</dt><dd>${esc(d.service)}${d.espaces.length?' · '+esc(d.espaces.join(', ').toLowerCase()):''}</dd></div><div><dt>Projet</dt><dd>${esc(d.type)}${d.effectif?' · '+esc(d.effectif)+' personnes':''}${d.surface?' · '+esc(d.surface)+' m²':''} · ${esc(d.delai.toLowerCase())}</dd></div><div><dt>Sélection</dt><dd>${L.length?L.length+' modèle'+(L.length>1?'s':''):'à définir ensemble'}</dd></div></dl>`}
-function buildMsg(d){const L=selLines();return[`Bonjour IASA, je souhaite une étude pour l'aménagement et l'équipement de nos espaces.`,'',`Société : ${d.societe}`,`Secteur : ${d.secteur}`,`Contact : ${d.nom}${d.fonction?' ('+d.fonction+')':''}`,`Téléphone : ${d.tel}`,...(d.email?[`E-mail : ${d.email}`]:[]),`Ville : ${d.ville}`,`Besoin : ${d.service}`,...(d.espaces.length?[`Espaces : ${d.espaces.join(', ')}`]:[]),`Projet : ${d.type}${d.effectif?', '+d.effectif+' personnes':''}${d.surface?', '+d.surface+' m²':''}, ${d.delai.toLowerCase()}`,`Budget : ${d.budget}`,`Recontact par : ${d.contact}`,'',L.length?`Sélection (${L.length} modèle${L.length>1?'s':''}) :\n${L.join('\n')}`:'Sélection : à définir ensemble',...(d.msg?['',`Détails : ${d.msg}`]:[])].join('\n')}
+function buildMsg(d){const L=selLines();return[`Bonjour IASA, je souhaite une étude pour l'aménagement et l'équipement de nos espaces.`,'',`Profil : ${d.profil}`,`Société : ${d.societe}`,`Secteur : ${d.secteur}`,`Contact : ${d.nom}${d.fonction?' ('+d.fonction+')':''}`,`Téléphone : ${d.tel}`,...(d.email?[`E-mail : ${d.email}`]:[]),`Ville : ${d.ville}`,`Besoin : ${d.service}`,...(d.espaces.length?[`Espaces : ${d.espaces.join(', ')}`]:[]),`Projet : ${d.type}${d.effectif?', '+d.effectif+' personnes':''}${d.surface?', '+d.surface+' m²':''}, ${d.delai.toLowerCase()}`,`Budget : ${d.budget}`,`Recontact par : ${d.contact}`,'',L.length?`Sélection (${L.length} modèle${L.length>1?'s':''}) :\n${L.join('\n')}`:'Sélection : à définir ensemble',...(d.msg?['',`Détails : ${d.msg}`]:[])].join('\n')}
 form.addEventListener('submit',async e=>{e.preventDefault();if(!valid(2))return;
  const f=form.plan.files[0];if(f&&f.size>8e6){form.plan.closest('.fr').classList.add('err');go(1);return}
  $('#fsel').value=selLines().join('\n');const d=data();msg=buildMsg(d);
@@ -552,10 +579,9 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!valid(2))return;
  $('#ready').classList.add('on');$$('.fstep').forEach(x=>x.classList.remove('on'));$('.fsteps').classList.add('fin');$('#ready').focus();$('#ready').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})});
 $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='Texte copié ✓'}catch(err){e.target.textContent='Copie impossible'}});
 
-/* liens entrants : ?produit=slug, ?ofifran=slug, ?secteur=k, ?programme=1 */
+/* liens entrants : ?produit=slug, ?ofifran=slug, ?secteur=k */
 try{const u=new URLSearchParams(location.search),p=u.get('produit'),s=u.get('secteur'),o=u.get('ofifran');
  if(o&&OBY[o]){const n=OBY[o];if(!sel.has(n))toggle(n);form.msg.value=`Je souhaite un devis pour ${n}.`;form.msg.dataset.auto=1}
- if(u.get('programme')){const g=JSON.parse(localStorage.getItem('iasa-sim')||'null');if(g){$('#fsim').value=g.txt;form.effectif.value=g.e;form.surface.value=g.m2;setFormSector(g.sec);form.msg.value=`Programme issu du simulateur : ${g.txt}.`;form.msg.dataset.auto=1}}
  if(p&&CBY[p]){const n=CBY[p].n;if(!sel.has(n))toggle(n);form.msg.value=`Je souhaite un devis pour la collection ${n}.`;form.msg.dataset.auto=1}
  if(s){setSector(s);setFormSector(s);const i=SECS.findIndex(x=>x.k===s);if(i>=0)secShow(i)}}catch(e){}
 }
@@ -565,7 +591,7 @@ try{const u=new URLSearchParams(location.search),k=u.get('secteur'),c=u.get('uni
 {const pw=$('#pwrap');let once=0;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!once){once=1;replay(true)}}),{threshold:.35}).observe(pw)}
 
 if(has('#simulateur')){sim(false);setDraw(0)}
-$('#vgo').onclick=e=>{e.preventDefault();scrollTo({top:visit.offsetTop+innerHeight*1.15,behavior:RM?'auto':'smooth'})};
+$('#vgo').onclick=e=>{e.preventDefault();if(RM){$('#profils').scrollIntoView();return}visit.classList.add('go');fx();scrollTo({top:visit.offsetTop+innerHeight*1.15,behavior:RM?'auto':'smooth'})};
 $$('.rv').forEach(el=>io.observe(el));$$('.kpis').forEach(el=>io.observe(el));
 fx();
 const ready=()=>document.body.classList.add('ready');
