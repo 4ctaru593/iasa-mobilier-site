@@ -575,7 +575,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(!valid(2))return;
  try{const r=await fetch('/',{method:'POST',body:fd});ok=r.ok}catch(err){ok=false}
  bt.disabled=false;bt.innerHTML='Envoyer ma demande '+ARW;
  $('#wa').textContent=ok?'Envoyer aussi par WhatsApp':'Envoyer par WhatsApp';$('#rtitle').textContent=ok?'Demande envoyée, merci':'Votre demande est prête';
- $('#rtext').textContent=ok?`Votre demande est partie. Un conseiller vous recontacte par ${d.contact.toLowerCase()} pour préciser le projet. Vous pouvez aussi nous écrire directement :`:'L\'envoi automatique n\'a pas abouti. Envoyez-la en un clic, le message s\'ouvre pré-rempli :';
+ $('#rtext').textContent=ok?`Votre demande est partie. Un conseiller vous recontacte par ${{WhatsApp:'WhatsApp',Appel:'téléphone','E-mail':'e-mail'}[d.contact]||d.contact} pour préciser le projet. Vous pouvez aussi nous écrire directement :`:'L\'envoi automatique n\'a pas abouti. Envoyez-la en un clic, le message s\'ouvre pré-rempli :';
  $('#ready').classList.add('on');$$('.fstep').forEach(x=>x.classList.remove('on'));$('.fsteps').classList.add('fin');$('#ready').focus();$('#ready').scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})});
 $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='Texte copié ✓'}catch(err){e.target.textContent='Copie impossible'}});
 
