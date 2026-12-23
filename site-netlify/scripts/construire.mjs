@@ -3,8 +3,9 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { imagesOfifran } from './images-ofifran.mjs';
-import { entete, pied, tete } from './gabarit.mjs';
+import { entete, esc, pied, tete } from './gabarit.mjs';
 import * as P from './pages.mjs';
+import { blocQuestion, pageDemande } from './demande.mjs';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 const DIST = path.join(RACINE, 'dist');
@@ -35,7 +36,7 @@ ${entete(m)}
 ${corps}
 </main>
 ${pied(logo)}
-<a class="pill" id="pill" href="/#demande">Ma sélection <span class="cnt" data-count>0</span></a>
+<a class="pill" id="pill" href="/demande/">Ma sélection <span class="cnt" data-count>0</span></a>
 ${scripts}
 </body></html>
 `);
@@ -57,6 +58,7 @@ const fiche = (m, corps, donnees) => ecrire(m.chemin, `${tete({ ...m, css: 'fich
 ${entete({ ...m, fiche: true }).replace(/<div class="prog"[^\n]*\n/, '')}
 <main id="contenu">
 ${corps}
+${blocQuestion(`Un projet avec ${esc(donnees.titre)} ?`, `${donnees.marque} conçoit et fabrique. IASA chiffre votre projet, importe le mobilier et l'installe au Cameroun.`, `${donnees.marque === 'ACTIU' ? 'produit' : 'ofifran'}=${m.chemin.split('/')[2]}`)}
 </main>
 ${pied(logo)}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo agrandie"><img id="lbi" alt=""><button class="x" type="button" id="lbx" aria-label="Fermer">×</button><button class="gn p" type="button" id="lbp" aria-label="Précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gn n" type="button" id="lbn" aria-label="Suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -72,6 +74,7 @@ for (const c of ofi.collections) {
     P.ficheOfifran(c, ctx), { nom: `Ofifran ${c.nom}`, titre: c.nom, marque: 'Ofifran', photos: ph.map((p) => p.g) });
 }
 
+const noms = {};
 const dossier = path.join(RACINE, 'pages/collections');
 const fiches = (await readdir(dossier)).filter((f) => f.endsWith('.html'));
 for (const f of fiches) {
@@ -79,9 +82,24 @@ for (const f of fiches) {
   const fin = t.indexOf('\n');
   const m = JSON.parse(t.slice(4, fin - 3));
   const slug = f.slice(0, -5);
+  noms[slug] = m.nom;
   await fiche({ chemin: `/collections/${slug}/`, rubrique: '/#collections', titre: `${m.nom}, ${m.famille.toLowerCase()} ACTIU | IASA`, description: m.description, image: `/img/c/${m.photos[0]}.webp` },
     t.slice(fin + 1), { nom: m.nom, titre: m.nom, marque: 'ACTIU', photos: m.photos.map((p) => `/img/c/${p}.webp`) });
 }
 
-console.log(`${5 + ofi.collections.length + fiches.length} pages construites.`);
+// Page de demande : légère, sans le catalogue, pour s'ouvrir vite depuis un lien WhatsApp
+const md = { chemin: '/demande/', titre: 'Demander une étude ou un devis | IASA', description: 'Quatre questions, puis vos coordonnées. IASA vous répond avec une étude ou un devis.', css: 'fiche', fiche: true, plus: '<link rel="stylesheet" href="/assets/demande.css"><script>document.documentElement.classList.add("js")</script>' };
+const catalogue = { actiu: noms, ofifran: Object.fromEntries(ofi.collections.map((c) => [c.slug, `Ofifran ${c.nom}`])) };
+await ecrire(md.chemin, `${tete(md, SITE)}<body>
+${entete(md).replace(/<div class="prog"[^\n]*\n/, '')}
+<main id="contenu">
+${pageDemande()}
+</main>
+${pied(logo)}
+<script>window.CATALOGUE=${JSON.stringify(catalogue).replace(/</g, '\\u003c')}</script>
+<script src="/assets/demande.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body></html>
+`);
+
+console.log(`${6 + ofi.collections.length + fiches.length} pages construites.`);
 if (manquantes.length) console.warn(`Photos Ofifran non récupérées : ${manquantes.join(', ')}`);

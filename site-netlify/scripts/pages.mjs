@@ -1,6 +1,7 @@
 // Contenu des pages. Chaque fonction reçoit { ofi, photo, logoOfifran } et renvoie le corps de la page.
 import { readFileSync } from 'node:fs';
 import { esc, FLECHE, MAIL } from './gabarit.mjs';
+import { blocQuestion, question1 } from './demande.mjs';
 
 const bloc = (nom) => readFileSync(new URL(`../pages/blocs/${nom}.html`, import.meta.url), 'utf8');
 const tete = (sur, titre, texte, id = '') => `<div class="svhd"${id ? ` id="${id}"` : ''}><div><p class="lbl">${sur}</p><h2 class="sh">${titre}</h2></div><p class="svlead">${texte}</p></div>`;
@@ -25,11 +26,11 @@ const ergonomie = `<section class="sec ergo" id="ergonomie" aria-label="Mobilier
   <article class="rv" style="--d:2"><h3>Des fauteuils de direction réglables</h3><p>Le fauteuil Channel d'Ofifran existe en trois hauteurs de dossier, avec mécanisme synchronisé et réglage en hauteur.</p><p class="norme"><b>ISO 9001 et 14001</b> certifications déclarées par Ofifran</p><a class="more" href="/ofifran/channel/">Voir Channel</a></article>
  </div></div></section>`;
 
-const service = ([n, titre, texte, points, bouton, href, valeur], i) => `<article class="svc1 rv"${i ? ` style="--d:${i}"` : ''}><span class="n">0${n}</span><h3>${titre}</h3><p>${texte}</p><ul>${points.map((x) => `<li>${x}</li>`).join('')}</ul><a class="btn${i === 1 ? '' : ' ghost'}" href="${href}"${valeur ? ` data-svc="${valeur}"` : ''}>${bouton}</a></article>`;
+const service = ([n, titre, texte, points, bouton, href], i) => `<article class="svc1 rv"${i ? ` style="--d:${i}"` : ''}><span class="n">0${n}</span><h3>${titre}</h3><p>${texte}</p><ul>${points.map((x) => `<li>${x}</li>`).join('')}</ul><a class="btn${i === 1 ? '' : ' ghost'}" href="${href}">${bouton}</a></article>`;
 
 const SERVICES = [
-  [1, "Plan architectural et design d'espace", "Relevé de vos locaux, plan d'implantation 2D, maquette 3D, choix des gammes ACTIU, des matériaux et des coloris. Vous validez avant la moindre commande.", ['Relevé sur site', "Plan d'implantation et circulation", 'Maquette 3D et planche de finitions'], 'Demander un plan', '#demande', "Plan architectural et design d'espace"],
-  [2, 'Aménagement sur mesure des espaces', "Commande à l'usine en Espagne, transport, dédouanement, livraison et installation. Un prix livré et posé.", ['Import et dédouanement gérés par IASA', 'Livraison et montage sur site', "Dossier technique pour vos appels d'offres"], 'Plan et équipement', '#demande', 'Aménagement sur mesure des espaces'],
+  [1, "Plan architectural et design d'espace", "Relevé de vos locaux, plan d'implantation 2D, maquette 3D, choix des gammes ACTIU, des matériaux et des coloris. Vous validez avant la moindre commande.", ['Relevé sur site', "Plan d'implantation et circulation", 'Maquette 3D et planche de finitions'], 'Demander un plan', '/demande/?besoin=plan'],
+  [2, 'Aménagement sur mesure des espaces', "Commande à l'usine en Espagne, transport, dédouanement, livraison et installation. Un prix livré et posé.", ['Import et dédouanement gérés par IASA', 'Livraison et montage sur site', "Dossier technique pour vos appels d'offres"], 'Plan et équipement', '/demande/?besoin=amenagement'],
   [3, 'Vente de mobilier ACTIU certifié UE', "Vous savez déjà ce qu'il vous faut ? Choisissez dans les 57 collections ACTIU. IASA les chiffre, les livre et les installe.", ['Bureaux, chaises, rangements', 'Cabines insonorisées et cloisons', "Mobilier d'accueil, d'attente et d'auditorium"], 'Voir le catalogue', '#collections'],
 ];
 
@@ -37,9 +38,9 @@ const SERVICES = [
 const PROFILS = `<section class="profils" id="profils" aria-label="Choisir votre profil"><div class="wrap">
   ${tete('Votre projet', 'Par où commencer ?', 'Une entreprise, un ministère et un architecte ne posent pas les mêmes questions. Choisissez votre situation, le formulaire se règle en conséquence.')}
   <div class="pgr">
-   <article class="rv"><h3>Vous équipez une entreprise</h3><p>Siège, agence, hôtel, clinique ou usine : il vous faut un prix complet et un seul responsable.</p><ul><li>Mobilier fabriqué par ACTIU, livré et installé par IASA</li><li>Un devis livré et posé, dédouanement compris</li><li>Une première estimation avec le simulateur</li></ul><a class="btn" href="#demande" data-profil="entreprise">Demander un devis</a><a class="more" href="#simulateur">Estimer mes besoins</a></article>
-   <article class="rv" style="--d:1"><h3>Vous préparez un marché public</h3><p>Ministère, administration ou établissement public : il vous faut un dossier vérifiable.</p><ul><li>Fiches techniques modèle par modèle</li><li>Normes EN 1335 et EN 527, certificats du fabricant</li><li>DAO à joindre directement au formulaire</li></ul><a class="btn" href="#demande" data-profil="institution">Transmettre un DAO</a><a class="more" href="#ergonomie">Voir les normes</a></article>
-   <article class="rv" style="--d:2"><h3>Vous êtes architecte d'intérieur</h3><p>Le projet reste le vôtre. Il vous faut des gammes, des finitions et du sur mesure.</p><ul><li>57 collections ACTIU et leurs matériaux</li><li>20 collections Ofifran, dont le sur mesure</li><li>Une sélection à composer et à faire chiffrer</li></ul><a class="btn" href="#demande" data-profil="architecte">Faire chiffrer une sélection</a><a class="more" href="#collections">Parcourir les collections</a></article>
+   <article class="rv"><h3>Vous équipez une entreprise</h3><p>Siège, agence, hôtel, clinique ou usine : il vous faut un prix complet et un seul responsable.</p><ul><li>Mobilier fabriqué par ACTIU, livré et installé par IASA</li><li>Un devis livré et posé, dédouanement compris</li><li>Une première estimation avec le simulateur</li></ul><a class="btn" href="/demande/?profil=entreprise">Demander un devis</a><a class="more" href="#simulateur">Estimer mes besoins</a></article>
+   <article class="rv" style="--d:1"><h3>Vous préparez un marché public</h3><p>Ministère, administration ou établissement public : il vous faut un dossier vérifiable.</p><ul><li>Fiches techniques modèle par modèle</li><li>Normes EN 1335 et EN 527, certificats du fabricant</li><li>DAO à joindre directement au formulaire</li></ul><a class="btn" href="/demande/?profil=institution&amp;besoin=ao">Transmettre un DAO</a><a class="more" href="#ergonomie">Voir les normes</a></article>
+   <article class="rv" style="--d:2"><h3>Vous êtes architecte d'intérieur</h3><p>Le projet reste le vôtre. Il vous faut des gammes, des finitions et du sur mesure.</p><ul><li>57 collections ACTIU et leurs matériaux</li><li>20 collections Ofifran, dont le sur mesure</li><li>Une sélection à composer et à faire chiffrer</li></ul><a class="btn" href="/demande/?profil=architecte&amp;besoin=achat">Faire chiffrer une sélection</a><a class="more" href="#collections">Parcourir les collections</a></article>
   </div></div></section>`;
 
 // Même ordre de lecture que la version iasa-actiu : visite, présentation, services, secteurs, catalogue, matériaux, cabines, simulateur, inspirations, fabricant, demande.
@@ -88,11 +89,9 @@ ${bloc('cabines')}
 ${bloc('simulateur')}
 ${bloc('look')}
 ${bloc('fabricant')}
-${bloc('demande')}
+${bloc('demande').replace('<!--question1-->', question1())}
 ${bloc('fiche')}`;
 }
-
-const appel = (t, p, lien = '/#demande') => `<section class="appel night"><div class="wrap"><div><h2>${t}</h2><p>${p}</p></div><a class="btn lt" href="${lien}">Demander une étude ${FLECHE}</a></div></section>`;
 
 export function ofifran(ctx) {
   const { ofi, photo, logoOfifran } = ctx;
@@ -115,7 +114,7 @@ ${ofi.familles.map((f) => {
       const c = L[0];
       const P = photo(c.slug);
       return `<section class="fam" id="${f.cle}"><div class="wrap"><div class="svhd"><h2 class="sh">${esc(f.nom)}</h2><p class="svlead">${esc(f.phrase)}</p></div>
- <div class="tm"><a class="tmi" href="/ofifran/${c.slug}/"><img loading="lazy" src="${P[1].g}" alt="Salle de conseil avec table sur mesure Ofifran"></a><div><p class="mt">${esc(c.texte)}</p><ul class="pts">${c.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul><a class="btn" href="/?ofifran=${c.slug}#demande">Demander une étude ${FLECHE}</a></div></div>
+ <div class="tm"><a class="tmi" href="/ofifran/${c.slug}/"><img loading="lazy" src="${P[1].g}" alt="Salle de conseil avec table sur mesure Ofifran"></a><div><p class="mt">${esc(c.texte)}</p><ul class="pts">${c.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul><a class="btn" href="/demande/?ofifran=${c.slug}">Demander une étude ${FLECHE}</a></div></div>
  <div class="formes">${[['En U ou en V', 2], ['Fer à cheval', 3], ['En O', 4], ['Tonneau', 5], ['Rectangle', 6]].map(([t, i]) => `<figure><img loading="lazy" src="${P[i].s}" alt="Table de conseil, forme : ${t.toLowerCase()}"><figcaption>${t}</figcaption></figure>`).join('')}</div></div></section>`;
     }
     if (L.length === 1) {
@@ -134,7 +133,7 @@ ${ofi.familles.map((f) => {
  </div>
  <p class="src">Certifications déclarées par Ofifran : ISO 9001, ISO 14001, ISO 14006 et ISO 14064.</p>
 </div></section>
-${appel('Une salle du conseil, un cabinet, un hall ?', 'Donnez-nous les dimensions de la pièce. IASA étudie la solution avec le fabricant et vous remet un devis livré et posé.')}`;
+${blocQuestion('Une salle du conseil, un cabinet, un hall ?', 'Donnez-nous les dimensions de la pièce. IASA étudie la solution avec le fabricant et vous remet un devis livré et posé.', 'marque=ofifran')}`;
 }
 
 export function ficheOfifran(c, ctx) {
@@ -159,14 +158,13 @@ export function ficheOfifran(c, ctx) {
   <p class="desc">${esc(c.resume)}</p><p class="desc2">${esc(c.texte)}</p>
   <div class="blk"><h3>Caractéristiques</h3><ul class="spec">${c.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
   <div class="acts"><button class="btn" type="button" id="add" aria-pressed="false">Ajouter à ma demande</button>
-   <div class="row"><a class="btn ghost" href="/?ofifran=${c.slug}#demande">Demander un devis</a><a class="btn ghost" href="${c.source}" target="_blank" rel="noopener">Fiche Ofifran ↗</a></div></div>
+   <div class="row"><a class="btn ghost" href="/demande/?ofifran=${c.slug}">Demander un devis</a><a class="btn ghost" href="${c.source}" target="_blank" rel="noopener">Fiche Ofifran ↗</a></div></div>
   <div class="share">Partager : <a id="wa" target="_blank" rel="noopener">WhatsApp</a><a id="ml">E-mail</a><button type="button" id="cp">Copier le lien</button></div>
   <p class="ds" style="margin-top:18px">Dimensions, essences et garnitures confirmées sur devis.</p>
  </div></div></div>
 <section class="all"><div class="wrap"><h2>Toutes les photos ${N}</h2><div class="grid" id="grid">${P.map((p, i) => `<button type="button" data-i="${i}"><img loading="lazy" src="${p.s}" alt="${N}, photo du fabricant Ofifran"></button>`).join('')}</div></div></section>
 <section class="rel"><div class="wrap"><h2>À voir aussi chez Ofifran</h2><div class="rgrid">${voisins.map((v) => `<a class="rc" href="/ofifran/${v.slug}/"><div class="ph"><img loading="lazy" src="${photo(v.slug)[0].s}" alt="${esc(v.nom)}"></div><b>${esc(v.nom)}</b><small>${esc(v.type)}</small></a>`).join('')}</div>
-<p class="pn"><a href="/ofifran/${av.slug}/">← ${esc(av.nom)}</a><a href="/ofifran/${ap.slug}/">${esc(ap.nom)} →</a></p></div></section>
-<section class="cta"><div class="wrap"><div><h2>Un projet avec ${N} ?</h2><p>IASA établit le plan, chiffre le mobilier livré et posé, puis suit la fabrication avec Ofifran.</p></div><a class="btn" href="/?ofifran=${c.slug}#demande">Demander une étude</a></div></section>`;
+<p class="pn"><a href="/ofifran/${av.slug}/">← ${esc(av.nom)}</a><a href="/ofifran/${ap.slug}/">${esc(ap.nom)} →</a></p></div></section>`;
 }
 
 const simple = (t, corps) => `<section class="sec simple"><div class="wrap"><h1>${t}</h1>${corps}</div></section>`;
@@ -174,5 +172,5 @@ export const merci = () => simple('Votre demande est partie', `<p>Un conseiller 
 export const introuvable = () => simple("Cette page n'existe pas", '<p>Le lien est peut-être ancien. Le mobilier est rangé par marque.</p><p class="liens"><a class="btn" href="/#collections">Collections ACTIU</a><a class="btn ghost" href="/ofifran/">Collections Ofifran</a></p>');
 export const confidentialite = () => simple('Vos données', `<p>Le formulaire de demande enregistre ce que vous y écrivez : votre organisation, votre projet, vos coordonnées et, si vous en joignez un, votre fichier.</p>
 <p>Ces informations servent à vous recontacter au sujet de ce projet. Elles sont envoyées à IASA Cameroun SA, à l'adresse ${MAIL}, et conservées par Netlify, qui héberge ce site et traite le formulaire.</p>
-<p>Votre sélection de modèles reste dans votre navigateur tant que vous n'envoyez pas de demande. Ce site n'utilise ni publicité ni outil de mesure d'audience.</p>
+<p>Votre sélection de modèles et vos réponses aux premières questions restent dans votre navigateur tant que vous n'envoyez pas de demande. Votre nom et votre téléphone ne quittent la page qu'à l'envoi. Ce site n'utilise ni publicité ni outil de mesure d'audience.</p>
 <p>Pour consulter, corriger ou supprimer vos données, écrivez à <a href="mailto:${MAIL}">${MAIL}</a>.</p>`);
