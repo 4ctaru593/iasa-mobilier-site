@@ -51,6 +51,7 @@ await page({ chemin: '/', titre: 'Mobilier professionnel ACTIU au Cameroun | IAS
 await page({ chemin: '/ofifran/', rubrique: '/ofifran/', titre: 'Mobilier de direction Ofifran au Cameroun | IASA', description: 'Tables de conseil sur mesure, bureaux en bois, fauteuils en cuir et salons Ofifran, proposés au Cameroun par IASA.', image: ctx.photo('tola')[0].g }, P.ofifran(ctx));
 await page({ chemin: '/merci/', titre: 'Demande envoyée | IASA', description: 'Votre demande est partie.' }, P.merci());
 await page({ chemin: '/confidentialite/', titre: 'Vos données | IASA', description: 'Ce que le formulaire enregistre et à quoi cela sert.' }, P.confidentialite());
+await page({ chemin: '/statistiques/', titre: 'Étapes du formulaire | IASA', description: 'Page interne.' }, P.statistiques(), `${SCRIPTS}\n<script src="/assets/statistiques.js" defer></script>`);
 await page({ chemin: '/404.html', titre: 'Page introuvable | IASA', description: "Cette page n'existe pas." }, P.introuvable());
 
 // Fiches produit : même gabarit pour ACTIU et Ofifran
@@ -101,5 +102,5 @@ ${pied(logo)}
 </body></html>
 `);
 
-console.log(`${6 + ofi.collections.length + fiches.length} pages construites.`);
+console.log(`${7 + ofi.collections.length + fiches.length} pages construites.`);
 if (manquantes.length) console.warn(`Photos Ofifran non récupérées : ${manquantes.join(', ')}`);

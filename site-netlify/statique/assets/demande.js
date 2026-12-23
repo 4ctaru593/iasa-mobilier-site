@@ -14,6 +14,8 @@ $('#idxb').onclick=()=>menu(true);$('#idxx').onclick=()=>menu(false);addEventLis
 let S={r:{},saut:[]};
 try{S=Object.assign(S,JSON.parse(sessionStorage.getItem(CLE)||'{}'))}catch(e){}
 const garder=()=>{try{sessionStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
+/* compteur maison : le nom de l'étape seulement, une fois par demande, sans cookie ni réponse */
+const mesure=n=>{S.vu=S.vu||[];if(S.vu.includes(n))return;S.vu.push(n);garder();try{navigator.sendBeacon('/api/mesure',n)}catch(e){}};
 let sel=[];try{sel=JSON.parse(localStorage.getItem('iasa-sel')||'[]')}catch(e){}
 const garderSel=()=>{try{localStorage.setItem('iasa-sel',JSON.stringify(sel))}catch(e){}$$('[data-count]').forEach(e=>{e.textContent=sel.length;e.hidden=!sel.length})};
 
@@ -58,6 +60,7 @@ function montrer(e,focus=true){
   $$('[data-retour]').forEach(b=>b.hidden=!(history.state&&history.state.n>0));
   if(e==='final')final(ao);
  }
+ if(e!=='envoye')mesure(e==='final'?ao?'ao':'coordonnees':e);
  if(focus){cible.focus({preventScroll:true});const y=$('.qcadre').getBoundingClientRect().top;if(y<60||y>innerHeight*.5)scrollTo({top:scrollY+y-88,behavior:'instant'})}
 }
 function final(ao){
@@ -82,7 +85,7 @@ addEventListener('popstate',e=>{const s=e.state;if(!s||!s.e)return;mod=!!s.m;mon
 function valider(){
  const f=$(`.qe[data-e="${ecran}"]`),i=f.querySelector('input:checked');
  if(!i){f.querySelector('.qerr').textContent='Choisissez une réponse pour continuer.';(f.querySelector('input')).focus();return}
- S.r[ecran]=i.value;garder();
+ S.r[ecran]=i.value;garder();if(ecran==='besoin')mesure('q1');
  const m=chemin().find(x=>x!=='final'&&manque(x));
  if(mod){if(m)aller(m);else history.back();return}
  const L=etapes(),k=L.indexOf(ecran);aller(k>=0&&L[k+1]||m||'final')}
@@ -129,6 +132,7 @@ function texte(){const v=n=>net(F.elements[n].value),L=['Bonjour IASA,','',S.ref
  if(sel.length)L.push('','Sélection :',...lignes());a('Simulateur',S.r.sim);if(F.message.value.trim())L.push('',F.message.value.trim());
  return L.join('\n')}
 function messages(){const t=texte();$$('[data-wam]').forEach(a=>a.href=`https://wa.me/${WA}?text=${encodeURIComponent(t)}`);$$('[data-mam]').forEach(a=>a.href=`mailto:${MAIL}?subject=${encodeURIComponent(S.ref||refer?objet():'Demande')}&body=${encodeURIComponent(t)}`)}
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="https://wa.me/"]'))mesure('whatsapp')});
 /* sans 0, O, 1, I ni L : la référence se dicte au téléphone */
 const tirer=()=>'IASA-'+[...crypto.getRandomValues(new Uint8Array(4))].map(x=>'23456789ABCDEFGHJKMNPQRSTUVWXYZ'[x%31]).join('');
 let refer='';
@@ -166,8 +170,8 @@ async function envoyer(sans=false){
  const ok=await poster(champs,p);
  occupe=false;b.disabled=false;b.innerHTML=h;$('#encore').disabled=false;
  if(!ok){messages();$('#sansf').hidden=!p;$('#panne').hidden=false;$('#panne').focus();$('#panne').scrollIntoView({block:'center'});return}
- if(plus){S.complet=true;garder();montrer('envoye');dire($('#lourd2'));return}
- S.ref=refer;garder();mod=false;
+ if(plus){S.complet=true;garder();mesure('complement');montrer('envoye');dire($('#lourd2'));return}
+ S.ref=refer;garder();mesure('envoi');mod=false;
  history.replaceState({e:'envoye',n:history.state&&history.state.n||0},'');montrer('envoye');dire($('#lourd'))}
 F.addEventListener('submit',e=>{e.preventDefault();if(ORDRE.includes(ecran))valider();else envoyer()});
 $('#encore').onclick=()=>envoyer();$('#sansf').onclick=()=>envoyer(true);
@@ -178,5 +182,5 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="/demande
 
 const debut=arrivee?etapes().find(e=>e==='final'||manque(e)):history.state.e;
 if(arrivee)history.replaceState({e:debut,n:0},'');else mod=!!history.state.m;
-F.classList.add('pret');montrer(debut,false);
+if(arrivee&&S.r.besoin)mesure('q1');F.classList.add('pret');montrer(debut,false);
 })();

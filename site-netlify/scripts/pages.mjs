@@ -172,5 +172,10 @@ export const merci = () => simple('Votre demande est partie', `<p>Un conseiller 
 export const introuvable = () => simple("Cette page n'existe pas", '<p>Le lien est peut-être ancien. Le mobilier est rangé par marque.</p><p class="liens"><a class="btn" href="/#collections">Collections ACTIU</a><a class="btn ghost" href="/ofifran/">Collections Ofifran</a></p>');
 export const confidentialite = () => simple('Vos données', `<p>Le formulaire de demande enregistre ce que vous y écrivez : votre organisation, votre projet, vos coordonnées et, si vous en joignez un, votre fichier.</p>
 <p>Ces informations servent à vous recontacter au sujet de ce projet. Elles sont envoyées à IASA Cameroun SA, à l'adresse ${MAIL}, et conservées par Netlify, qui héberge ce site et traite le formulaire.</p>
-<p>Votre sélection de modèles et vos réponses aux premières questions restent dans votre navigateur tant que vous n'envoyez pas de demande. Votre nom et votre téléphone ne quittent la page qu'à l'envoi. Ce site n'utilise ni publicité ni outil de mesure d'audience.</p>
+<p>Votre sélection de modèles et vos réponses aux premières questions restent dans votre navigateur tant que vous n'envoyez pas de demande. Votre nom et votre téléphone ne quittent la page qu'à l'envoi. Ce site n'utilise ni publicité ni cookie.</p>
+<p>Nous comptons combien de fois chaque étape du formulaire est atteinte, pour l'améliorer. Ce compte ne contient ni adresse IP, ni réponse, ni identifiant : il ne permet pas de vous reconnaître.</p>
 <p>Pour consulter, corriger ou supprimer vos données, écrivez à <a href="mailto:${MAIL}">${MAIL}</a>.</p>`);
+export const statistiques = () => simple('Étapes du formulaire', `<p id="etat" role="status">Chargement…</p>
+<div id="table" hidden><p><label>Période <select id="periode"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="0">Depuis le début</option></select></label></p>
+<table class="stats"><thead><tr><th scope="col">Étape</th><th scope="col">Passages</th></tr></thead><tbody id="lignes"></tbody></table>
+<p>Chaque étape compte une fois par demande. Un écran sauté, parce que la réponse était déjà connue, n'est pas compté.</p></div>`);
