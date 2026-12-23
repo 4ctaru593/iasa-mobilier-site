@@ -3,3 +3,5 @@ api/demande.php
 .htaccess
 QUESTIONS.md
 PLAN.md
+site-netlify
+netlify.toml

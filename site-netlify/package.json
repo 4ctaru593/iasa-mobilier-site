@@ -1,0 +1,12 @@
+{
+  "name": "iasa-mobilier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/construire.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,57 @@
+/* Page /demande/. Les règles .js ne s'appliquent que si le script tourne : sinon tout s'affiche à la suite. */
+.qp{padding:104px 0 72px}
+.qp h1{font-size:clamp(30px,3.4vw,48px);font-weight:800;font-stretch:104%;letter-spacing:-.045em;line-height:1.02;margin:0 0 28px}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,80px);align-items:start}
+.qcadre{background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,40px);min-width:0}
+.js .qcadre{min-height:560px}
+.qe{border:0;margin:0 0 40px;padding:0;min-width:0}
+.js .qe{display:none;margin:0}.js .qe.on{display:block}
+.js .qe.on+.qe.on{margin-top:36px}
+.qe legend{padding:0;margin:0 0 20px;font-size:clamp(25px,2.4vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1.08;outline:0}
+.qn{display:block;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4;color:var(--or-t);margin-bottom:8px}.qn:empty{display:none}
+.qr{display:grid;gap:10px}.qr.q2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qr label{position:relative;display:block;cursor:pointer}
+.qr input,.qesp input{position:absolute;opacity:0;width:1px;height:1px}
+.qr label>span{display:flex;flex-direction:column;justify-content:center;min-height:60px;padding:10px 18px;border:1px solid var(--line2);font-size:17px;font-weight:600;line-height:1.25;transition:background .15s,border-color .15s,color .15s}
+.qr small{font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}
+@media (hover:hover){.qr label:hover>span{border-color:var(--ink);background:var(--bg)}}
+.qr input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.qr input:checked+span small{color:#d9d2c7}
+.qr input:focus-visible+span,.qesp input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.qnav .btn:last-child{margin-left:auto}
+html:not(.js) .qe:not([data-e=plus]) .qnav,html:not(.js) .qesp input{position:static}
+html:not(.js) .qnav [type=button],html:not(.js) .qe[data-e=final] .qnav{display:none}
+.qp .btn{height:52px}.btn svg{width:18px;height:18px}.btn:disabled{opacity:.6;cursor:default}
+.btn.lt{background:#fff;color:var(--ink);border-color:#fff}.btn.lt.ghost{background:transparent;color:#fff;border-color:#7d766c}.btn.lt:hover{background:var(--or-t);border-color:var(--or-t);color:#fff}
+.qaide{margin:-8px 0 18px;color:var(--mut)}
+.qf{display:block;margin-top:18px}
+.qf>span{display:block;font-size:15px;font-weight:600;margin-bottom:7px}.qf i,.qok i{font-style:normal;color:var(--or-t)}
+.qf input:not([type=checkbox]),.qf select,.qf textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px solid #8d857a;border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:17px}
+.qf textarea{resize:vertical}.qf input:focus,.qf select:focus,.qf textarea:focus{outline:3px solid var(--or);outline-offset:0;border-color:var(--ink)}
+.qf small{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.qf.ko input{border-color:#B3261E}
+.qerr{display:block;margin:8px 0 0;font-size:14.5px;font-style:normal;font-weight:600;color:#B3261E}.qerr:empty{display:none}
+.q22{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.qesp{display:flex;flex-wrap:wrap;gap:8px}.qesp label{position:relative;cursor:pointer}
+.qesp label>span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line2);font-size:15px;font-weight:500}
+.qesp input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.qok{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:15px;cursor:pointer}.qok input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ink)}.qok a{text-decoration:underline}
+.qrec{background:var(--bg);padding:6px 16px;font-size:15px}.qrec:empty{display:none}
+.qrec dl{margin:0}.qrec dl div{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+.qrec dl div:last-child{border:0}.qrec dt{color:var(--mut)}.qrec dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.qrec button,.qneuf button{background:none;border:0;padding:10px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.qrec p{margin:10px 0 4px;color:var(--mut)}.qrec ul{list-style:none;margin:0;padding:0}
+.qrec li{display:grid;grid-template-columns:minmax(0,1fr) 60px auto;gap:12px;align-items:center;min-height:48px;font-weight:600}
+.qrec li input{width:60px;height:38px;border:1px solid var(--line2);background:#fff;text-align:center;font:inherit}
+.qpanne,.qbien{background:var(--ink);color:#e9e3d9;padding:clamp(20px,3vw,32px);margin-top:26px;outline:0}
+.qbien{margin:0 0 34px}.qpanne h2,.qbien h2{color:#fff;font-size:clamp(25px,2.4vw,34px);margin:0 0 10px}.qpanne p,.qbien p{margin:0 0 8px}
+.qbien b{color:#fff;font-size:22px;letter-spacing:.04em;white-space:nowrap}
+.qb{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.qneuf{margin:24px 0 0}
+.qc{font-style:normal}.qc h2{font-size:20px;letter-spacing:-.02em;margin:0 0 16px}.qc .btn{width:100%}.qc p{margin:18px 0 0;overflow-wrap:anywhere}.qlien{text-decoration:underline}
+.qbar{display:none}
+@media (max-width:900px){.qg{grid-template-columns:minmax(0,1fr)}.js .qcadre{min-height:0}
+ .qbar{position:fixed;inset:auto 0 0;z-index:60;display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:#fff;padding-bottom:env(safe-area-inset-bottom)}
+ .qbar a{display:grid;place-items:center;min-height:52px;font-size:15px;font-weight:600}.qbar a+a{border-left:1px solid #4a443c}
+ footer{padding-bottom:88px}}
+@media (max-width:560px){.qp{padding:88px 0 40px}.qp h1{font-size:26px;margin-bottom:18px}.qcadre{padding:20px 16px}.qr{gap:8px}.qr.q2,.q22{grid-template-columns:minmax(0,1fr)}.qr label>span{min-height:56px;font-size:16.5px;padding:8px 16px}.qnav .btn,.qb .btn{flex:1 1 auto;padding:0 14px}.qb .btn{flex-basis:100%}#envoi svg{display:none}.qrec{padding:4px 10px}.qrec dl div{grid-template-columns:76px minmax(0,1fr) auto;gap:8px}}
+@media (prefers-reduced-motion:no-preference){.js .pret .qe.on{animation:qe .28s var(--ease)}@keyframes qe{from{opacity:0;transform:translateX(14px)}}}

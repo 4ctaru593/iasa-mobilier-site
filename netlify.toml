@@ -1,0 +1,18 @@
+# Le site publié sur Netlify vit dans site-netlify/. Le reste du dépôt est l'ancienne version (Vercel).
+[build]
+  base = "site-netlify"
+  publish = "dist"
+  command = "npm run build"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

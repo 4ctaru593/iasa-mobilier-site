@@ -1,0 +1,36 @@
+<section class="planx night" id="simulateur" aria-label="Simulateur d'aménagement">
+ <div class="stk">
+  <div class="wrap pgrid">
+   <div class="ctl">
+    <p class="lb" style="color:var(--or-t);margin-bottom:14px">Simulateur d'aménagement</p>
+    <label class="lb" for="ssec">Votre secteur</label>
+    <select class="ssel" id="ssec"></select>
+    <label class="lb" for="eff" style="margin-top:18px">Effectif à installer</label>
+    <div class="eff"><output id="effo" for="eff">120</output><span>collaborateurs</span></div>
+    <input class="rng" id="eff" type="range" min="0" max="100" step="1" value="54" aria-label="Effectif à installer">
+    <div class="scale"><span>10</span><span>100</span><span>1 000</span></div>
+    <span class="lb" style="margin-top:18px" id="modelb">Organisation du travail</span>
+    <div class="seg" id="seg" role="radiogroup" aria-labelledby="modelb"><button role="radio" data-m="0" aria-checked="false">Présentiel</button><button role="radio" data-m="1" aria-checked="true">Hybride</button><button role="radio" data-m="2" aria-checked="false">Flexible</button></div>
+    <p class="mdesc" id="mdesc"></p>
+    <div class="stp2">
+     <div class="stp"><span class="lb">Cabines insonorisées</span><div><button type="button" data-st="booth" data-d="-1" aria-label="Une cabine de moins">−</button><output id="boo">0</output><button type="button" data-st="booth" data-d="1" aria-label="Une cabine de plus">+</button></div></div>
+     <div class="stp"><span class="lb">Places d'auditorium</span><div><button type="button" data-st="aud" data-d="-1" aria-label="Dix places de moins">−</button><output id="auo">0</output><button type="button" data-st="aud" data-d="1" aria-label="Dix places de plus">+</button></div></div>
+    </div>
+    <span class="lb" style="margin-top:18px">Finitions</span>
+    <div class="fin"><span>Plateaux</span><div class="seg sm" id="sfp" role="radiogroup" aria-label="Plateaux"><button role="radio" data-v="Mélaminé" aria-checked="true">Mélaminé</button><button role="radio" data-v="Stratifié" aria-checked="false">Stratifié</button><button role="radio" data-v="Bois" aria-checked="false">Bois</button></div></div>
+    <div class="fin"><span>Assises</span><div class="seg sm" id="sfa" role="radiogroup" aria-label="Assises"><button role="radio" data-v="Maille" aria-checked="true">Maille</button><button role="radio" data-v="Tissu" aria-checked="false">Tissu</button><button role="radio" data-v="Cuir" aria-checked="false">Cuir</button></div></div>
+    <p class="lb" style="margin-top:22px">Programme proposé</p>
+    <ul class="qty-t progr" id="qtyt" aria-live="polite"></ul>
+    <button class="btn" id="simadd" type="button">Envoyer ce programme dans ma demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <p class="disc">Estimation indicative fondée sur des ratios d'aménagement usuels (10 à 12 m² par poste) et sur les besoins types de votre secteur. Les quantités définitives sont arrêtées après le relevé de vos locaux.</p>
+   </div>
+   <div>
+    <div class="paper">
+     <div class="pwrap" id="pwrap"><svg class="dwg" id="dwg" viewBox="0 0 1000 640" role="img" aria-label="Plan schématique de l'étage type"></svg><canvas id="cv3" aria-label="Maquette 3D de l'étage type, faites glisser pour tourner"></canvas><div class="vt" role="group" aria-label="Vue"><button type="button" data-v="0">Plan</button><button type="button" data-v="1" aria-pressed="true">Maquette 3D</button><button type="button" data-v="2">Visite</button></div><span class="hint3">Faites glisser pour tourner la maquette</span><div class="walkui"><button type="button" class="wbtn" id="wtour">Visite guidée</button><button type="button" class="wbtn" id="wfs">Plein écran</button><div class="pad" aria-label="Se déplacer"><button type="button" data-k="f" aria-label="Avancer">▲</button><button type="button" data-k="l" aria-label="Tourner à gauche">◀</button><button type="button" data-k="b" aria-label="Reculer">▼</button><button type="button" data-k="r" aria-label="Tourner à droite">▶</button></div><span class="whint">Glissez pour regarder · flèches pour marcher</span></div></div>
+    </div>
+    <button type="button" class="btn ghost walkgo" id="walkgo">Visiter cet étage à pied <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    <div class="pfoot"><div class="legend"><span><i></i>Poste de travail</span><span><i class="o"></i>Salle de réunion, cabine insonorisée</span><span><i class="c"></i>Siège</span></div><div class="tblock" id="tblock"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
